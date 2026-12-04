@@ -1,0 +1,20 @@
+site_name: WebODM User Guide
+site_description: How to process drone imagery with the TACC/DSO WebODM deployment on Lonestar6.
+site_url: https://in-for-disaster-analytics.github.io/WEBODM_USERGUIDE/
+repo_url: https://github.com/In-For-Disaster-Analytics/WEBODM_USERGUIDE
+theme:
+  name: mkdocs
+strict: true
+nav:
+  - Start here:
+      - Overview: index.md
+      - Getting started: getting-started.md
+  - Set up a run: set-up-a-run.md
+  - While it runs: while-it-runs.md
+  - When a run fails: when-a-run-fails.md
+  - Edit and re-run: edit-and-rerun.md
+  - Outputs and viewers: outputs-and-viewers.md
+  - Share and publish: share-and-publish.md
+  - Getting help: getting-help.md
+  - Reference:
+      - Glossary: reference/glossary.md
