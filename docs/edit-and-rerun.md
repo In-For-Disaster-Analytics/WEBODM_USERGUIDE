@@ -14,6 +14,8 @@ The edit form also has **Name**, **Tags** and **Processing Node** fields.
 
 When you change a saved task, the wizard works out what the change affects. It then offers one of the buttons below. Each one saves your settings first, then runs.
 
+When the advice recommends a full run, the wizard shows a second button, **Save and restart from the beginning**, next to the partial restart button.
+
 | Button | What it does |
 |---|---|
 | **Save and restart from %(stage)s** | Re-runs from the named stage, and reuses the earlier results. |
@@ -61,13 +63,11 @@ Use the **Restart** menu to see more choices:
 - **From %(stage)s** items, for each stage the task can restart from. Use one to re-run from that stage only.
 - **Resume Processing**, for a failed or canceled task. It restarts from the last stage the task can restart from.
 
-<!-- VERIFY-R2: "Resume Processing" currently restarts without a resume check (TaskListItem.jsx, getRestartSubmenuItems). The Release 2 plan (WS0.5, recover-4) gates Resume on the same check the wizard uses, and says why when it cannot resume. Confirm the final behaviour and update this section. -->
+<!-- VERIFY-R2 (lifecycle): "Resume Processing" currently restarts without a resume check (TaskListItem.jsx, getRestartSubmenuItems). The task-lifecycle plan (WS0.5, recover-4) gates Resume on the same check the wizard uses, and says why when it cannot resume. Update this section when that ships. -->
 
 If a restart is refused, the task shows **Cannot restart task from %(stage)s.** or **Cannot restart task.**
 
-<!-- VERIFY-R2: The planned Release 2 message for a refused partial restart is "Lonestar6 will not resume from <stage>: <reason>. Restart from the beginning to rerun everything." It is not in the current code. Confirm on the final build. -->
-
-<!-- VERIFY-R2: The approved Release 2 plan (WS1.3, iterate-4) adds a secondary "Restart from the beginning" button when the advice recommends it. The wizard's full-run button, "Save and restart from the beginning", exists in the current code. A row-level button with that exact label was not found in TaskListItem.jsx. Confirm on the final build. -->
+<!-- VERIFY-R2 (lifecycle): The planned message for a refused partial restart is "Lonestar6 will not resume from <stage>: <reason>. Restart from the beginning to rerun everything." It is not in the current code. Add it to this section when the lifecycle release ships. -->
 
 ## Compact a task
 

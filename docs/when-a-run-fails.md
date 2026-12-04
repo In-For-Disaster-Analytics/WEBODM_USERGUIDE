@@ -34,9 +34,7 @@ Some advice also links to a page with more information.
 The advice says: *The processing node ran out of memory.*
 
 - Use fewer or smaller images, or lower the **Quality** of the point cloud.
-- Choose a queue with more memory per node. The **vm-small** queue has 16 cores and far less memory than the **normal** queue, which has 128 cores and 256 GB per node. Edit the task, change the queue in the **Compute** step, and restart. See [Set up a run](set-up-a-run.md#queues).
-
-<!-- VERIFY-R2: The advice in app/static/app/js/classes/FailureAdvice.js tells the user to choose "a larger node (more memory) in the Compute step". The Compute step has no memory setting for ODM runs (queue, nodes and run time only). Decide on the wording for the final build with the team, then update this section. -->
+- Choose a queue with more memory per node. The **vm-small** queue has 16 cores and far less memory than the **normal** queue, which has 128 cores and 256 GB per node. Edit the task, change the queue in the **Compute** step to **normal**, and restart. If the task already ran on **normal**, lower the **Quality** or use fewer or smaller images. See [Set up a run](set-up-a-run.md#queues).
 
 ### Run time limit
 
@@ -64,7 +62,7 @@ The advice says: *This task failed because your TACC account has no credential o
 - Set up HPC access as shown in the banner under the advice. Then restart the task.
 - If the banner says the status is unknown, read its message. See [Getting started](getting-started.md#2-set-up-hpc-access).
 
-<!-- VERIFY-R2: The approved Release 2 plan (WS0.5, recover-6) says the credential panel will say when the backend reports the credentials are fine, and will offer Restart after HPC access is set up. Confirm this on the final build. -->
+<!-- VERIFY-R2 (lifecycle): The task-lifecycle plan (WS0.5, recover-6) says the credential panel will say when the backend reports the credentials are fine, and will offer Restart after HPC access is set up. Neither is in the current banner. Update this section when that ships. -->
 
 ### Images did not match
 
@@ -93,9 +91,7 @@ The advice says: *Part of the processing failed ("Process exited with code 1").*
 
 - Open **Task Output** to see which step stopped. Choose **On** under **Task Output:**.
 - Sometimes the images are the cause. Sometimes a change to the task options fixes it.
-- If the advice shows a link to the ODM task options reference, use it to check the options.
-
-<!-- VERIFY-R2: The ODM task options link is shown only when window.__taskOptionsDocsLink is set (TaskListItem.jsx). Check whether the deployed build sets it. The planned value is https://docs.opendronemap.org/arguments/. -->
+- If the advice shows a link to the ODM task options reference, use it to check the options. The link goes to https://docs.opendronemap.org/arguments/.
 
 ### Unrecognised error
 
@@ -112,7 +108,7 @@ The **Error details** block shows the error text WebODM recorded for the task. A
 
 If there is no error text, the block says **No error text was recorded for this task.**
 
-<!-- VERIFY-R2: The planned Release 2 user guide link ("More about failed tasks") is not shown yet, because USER_GUIDE_FAILURES_URL in app/static/app/js/classes/FailureAdvice.js is empty. Set it to this guide's failure page once the site is published, and remove this marker. -->
+<!-- VERIFY-R2 (publish): The "More about failed tasks" link is not shown, because USER_GUIDE_FAILURES_URL in app/static/app/js/classes/FailureAdvice.js is empty. Once the guide is published, set it to this guide's failure page, then remove this marker and check the link. -->
 
 ## After you fix the problem
 

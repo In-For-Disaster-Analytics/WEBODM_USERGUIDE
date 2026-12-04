@@ -12,7 +12,7 @@ Opening the window does not change anything. Sharing stays off until you choose 
 
 1. Choose **Create public link**.
 2. Read the message: *A public link lets anyone who has it view the maps and 3D models and download the outputs, without signing in.*
-3. Copy the link and send it to the people you choose.
+3. Select the link in the box, copy it, and send it to the people you choose.
 
 When the link is on, the window says: *Anyone with the link can view the maps and 3D models and download the outputs. Untick to turn the link off.*
 
@@ -22,17 +22,13 @@ To turn the link off, untick the box.
 
 **Allow edits** lets people with the link change the map overlays and the saved 3D view. The window says: *Anyone with the link can also change map overlays and the saved 3D view.* Leave this off unless you want collaborators to change the view.
 
-<!-- VERIFY-R2: The planned Release 2 change adds a Copy button to the share window (WS0.1). Check on the final build. -->
-
 Embedding the view in another web page is not offered in this release. The embed code is hidden.
 
 ## Publish a task to CKAN
 
 CKAN is the DSO data portal. Publishing sends the task to CKAN, so its record can be found and linked from there.
 
-1. Open the **Publish to CKAN** panel for the task.
-
-<!-- VERIFY-R2: The panel is added by the CKAN plugin (coreplugins/ckan/public/CKANPublishPanel.jsx). The task action that opens it was not confirmed in the code read for this draft. Check where it appears on the final build. -->
+1. Open the **Publish to CKAN** panel for the task. The button appears on completed tasks when CKAN publishing is set up on the server.
 
 2. Type a message to the publishing assistant, or press **Send**. Use the message box to correct the details the assistant proposes. The box says: *Type a correction or press Enter to send…*
 3. When the assistant has the details ready, read them and choose **Confirm & Publish**.
@@ -49,7 +45,7 @@ If the task is not public yet, the panel shows a box you must tick before you ca
 
 **Confirm & Publish** stays disabled until you tick the box. Only tick it when the data can be shared publicly.
 
-<!-- VERIFY-R2: The approved Release 2 plan (WS0.1, share-2) requires editor permission to publish or confirm, and checks that the CKAN thread belongs to you. Confirm on the final build that a viewer cannot publish, and update this section. -->
+Only people who can change the task can start a publish or confirm one. A publishing conversation can be continued only by the person who started it.
 
 ## Check before you share or publish
 

@@ -68,7 +68,7 @@ The **Quality** setting for the point cloud changes how long the run takes:
 | High | Slow. On vm-small it may run out of time. |
 | Ultra | Slowest. Needs a full compute node, so small jobs move off vm-small. |
 
-<!-- VERIFY-R2: The run-time factors are not yet measured (ComputeRecommender.js RUNTIME_FACTORS are all 1.0). The wording below is the current code. Confirm it on the final build, including the longer-run-time suggestion for Medium, High and Ultra quality, and update it when the calibration tracked as #38 is complete. -->
+<!-- VERIFY-R2 (other): RUNTIME_FACTORS in ComputeRecommender.js are all 1.0, so the run-time numbers are not yet measured (calibration #38). The wording matches ComputePlanText.js. The longer-run-time suggestion for quality above Low is in the code. Confirm on the final build, and update this section when #38 is complete. -->
 
 The wizard warns that higher quality takes longer. It says: *ODM's guide says each step up can take about 4 times as long in the dense point cloud stage, which is one part of the run. The run time recommendation does not include this yet, so plan on a longer run time.*
 
@@ -105,7 +105,8 @@ If WebODM cannot load your allocations, the step says **Could not load your TACC
 
 The queue choices depend on the processing node. The values below come from the WebODM queue catalog. They are the limits WebODM checks your plan against.
 
-<!-- VERIFY-R2: These values come from app/static/app/js/classes/HpcQueueCatalog.js, which records that it was read from the TACC Lonestar6 user guide on 2026-11-03. Confirm them against the current TACC documentation and the queues the deployed processing node offers before publishing. -->
+<!-- VERIFY-R2 (other): Checked on 2026-12-04 against the TACC Lonestar6 User Guide, "Production Queues" (Table 5, page last updated 16 Nov 2026). The guide confirms the max run time, max nodes and SU per node-hour for each queue above, and 128 cores for normal and development. It does not state memory per node, so the 256 GB (normal) and 29 GB (vm-small) figures, from HpcQueueCatalog.js and used in the out-of-memory advice, are unconfirmed. Confirm them, and the queues the deployed processing node offers, before publishing. -->
+
 
 | Queue | Max run time | Max nodes | SU per node-hour | Notes |
 |---|---|---|---|---|
@@ -134,6 +135,14 @@ The **Review** step lists your settings in plain language: outputs, imagery, the
 
 You can also choose **Save as preset** to keep the settings for later. Then choose **Start Processing**.
 
-<!-- VERIFY-R2: The processing node is chosen for you. The Release 2 plan (WS0.4) changes how the node is picked: the registered ClusterODX first for new tasks, then the last node used in this browser, then the lowest queue, with no random choice. Confirm the rule in the wizard and the Review step on the final build before describing it here. -->
+WebODM chooses the processing node for you, in this order:
+
+1. When you edit a task, the node the task already uses, if that node is still available.
+2. The registered default processing node. New tasks start there.
+3. For a new task, the node you used last in this browser.
+4. A Tapis-backed node, which is one that offers a TACC allocation.
+5. The node with the shortest queue. If two nodes have the same queue, the one with the lower node ID is used.
+
+The choice is never random.
 
 After you start, the task row shows the state. See [While it runs](while-it-runs.md).

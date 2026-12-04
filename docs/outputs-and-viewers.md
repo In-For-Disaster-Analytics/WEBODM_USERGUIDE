@@ -19,9 +19,9 @@ Layer options for an image layer can include:
 - **Color**, for elevation layers.
 - **Shading**, with **None**, **Normal** or **Extruded**.
 
-The map also has overlays for **Media** (the photos), **Cameras** (the camera positions) and **Ground Control Points**. Tick each one to show it.
+The layers are named **Orthophoto**, **Plant Health** (**Thermal** on a thermal survey), **Surface Model** and **Terrain Model**. The buttons above the map use the short names **Surface** and **Terrain**.
 
-<!-- VERIFY-R2: The layer names differ between app/static/app/js/components/Map.jsx ("Surface Model", "Terrain Model", "Thermal" or "Plant Health") and app/static/app/js/classes/MapTypes.js ("Surface", "Terrain"). Confirm which names the user sees on the final build and use those names here. -->
+The map also has overlays for **Media** (the photos), **Cameras** (the camera positions) and **Ground Control Points**. Tick each one to show it.
 
 ### Measure
 
@@ -47,14 +47,12 @@ The map has a full-screen control. Use it to fill the screen with the map, and u
 
 ### Export an elevation layer
 
-Each layer has an export option. For the surface model, terrain model and index layers, the export lists the data first:
+Each layer has an export option. For the surface model, terrain model and index layers, the export lists the data first, and the export button saves the first format in the list by default:
 
-- **GeoTIFF (data values)** saves the elevations (or index values) as numbers. Use it for analysis in GIS software.
+- **GeoTIFF (data values)** saves the elevations (or index values) as numbers. It is the default. Use it for analysis in GIS software.
 - **GeoTIFF (styled image)** saves the coloured picture you see on the map. Use it for display.
 
 For the orthophoto layer, the export lists the usual formats.
-
-<!-- VERIFY-R2: The planned change (WS1.4, view-1) makes the GeoTIFF with data values the default. The current code only lists the data formats first (app/static/app/js/classes/ElevationExport.js). Check which option is selected by default on the final build, and update this section. -->
 
 ## The 3D view
 
@@ -62,9 +60,7 @@ Open a completed task's 3D model from the task row, with the **3D Model** button
 
 A task made with split-merge processing does not produce a textured model. In that case, the 3D view shows the point cloud, and it says: *This task has no textured model, so the point cloud is shown instead.*
 
-The planned Release 2 change also shows a disabled option, **Textured model: not produced**, with the explanation *This task did not produce a textured model. Tasks processed in split-merge mode don't produce one.* Look for it on the final build.
-
-<!-- VERIFY-R2: texturedModelMissingLabel() and texturedModelMissingTitle() exist in app/static/app/js/classes/ModelLoadMessages.js, but no component in app/static/app/js/components/ModelView.jsx calls them. Confirm whether the disabled option is shown, and update this section. -->
+When the task has no textured model, the 3D view shows a disabled **Textured model: not produced** option. Its tooltip says *This task did not produce a textured model. Tasks processed in split-merge mode don't produce one.*
 
 If something fails to load, the 3D view shows a message instead of a blank page:
 
@@ -75,9 +71,7 @@ If something fails to load, the 3D view shows a message instead of a blank page:
 
 Ground control points (GCPs) are real-world positions that you mark in your photos. They help WebODM place the results accurately. Guided GCPs is a workspace for marking them and producing a GCP file.
 
-Open **Guided GCPs** from the task. The workspace has its own page.
-
-<!-- VERIFY-R2: The entry button for Guided GCPs is planned to show only for new or completed tasks, and only to editors (WS1.6, gcp-5). Confirm on the final build where the button appears and who sees it. -->
+Open **Guided GCPs** from the task. The button appears on a new task that has images and has not been submitted, and on a completed task. You see it only if you can change the project. The workspace has its own page.
 
 ### How points are added
 
@@ -106,27 +100,24 @@ When a point has no height, use the workspace's height lookup for that point. It
 
 If the ground varies a lot around the point, the workspace warns that the point may be on a roof edge or wall. Choose the height of the surface you clicked, or move the point onto a flat area.
 
-<!-- VERIFY-R2: The Release 2 plan (WS1.6, gcp-3) makes "Fill missing heights" the step before Apply, and adds a message that says how many marks were used. Neither was found in coreplugins/guidedgcp/public/workspace.js. Check on the final build and update this section. -->
+If some control points still have no height, the **Save and process** section lists them and offers **Fill missing heights**. Press it to look up a height for every control point that lacks one. The workspace then reports how many heights it filled. Checkpoints need a height you measured yourself, so type those in by hand. If you apply the file while points still have no height, WebODM asks you to confirm first.
 
 ### Save, export and apply
 
-1. Save the draft. It keeps your points and marks. The workspace says *Draft saved. You can export or apply it.*
-2. Export the GCP file. Nothing is changed in the task, and nothing starts processing.
-3. Apply the file to the task. The confirmation asks: *Apply this GCP file to a task? This does not start processing.* After it succeeds, the workspace says: *GCP file applied. Nothing is processing yet: press Submit when you are ready.*
-4. Submit the task. Before you submit, the workspace asks you to confirm the processing cost. Then it asks *Submit this task for processing now?*
+1. Press **Save draft**. It keeps your points and marks. The workspace says *Draft saved. You can export or apply it.*
+2. Press **Export GCP file** to download `gcp_list.txt`. Nothing is changed in the task, and nothing starts processing.
+3. Press **Apply to task**. The confirmation asks *Apply this GCP file to a task? This does not start processing.* After it succeeds, the workspace says *GCP file applied. Nothing is processing yet: press Submit when you are ready.*
+4. Tick the cost box, then press **Submit processing task**. The box says *I understand that submission starts a processing run and may incur compute cost.* The confirmation then asks *Submit this task for processing now?*
 
-<!-- VERIFY-R2: The labels of the Save, Export, Apply and Submit controls, and the cost-confirmation checkbox, were not confirmed in coreplugins/guidedgcp/public/workspace.js. Check their names on the final build. -->
+If the draft uses approximate coordinates from a map, a box asks you to confirm that they are not surveyed control before you apply.
 
-
-<!-- VERIFY-R2: The approved GCP design says Apply on a completed task creates a new partial task that holds the source images and the new GCP file, and leaves the original result untouched. The current workspace message does not say this. Confirm the final behaviour and update this section. -->
+On a completed task, **Apply to task** does not change the original result. It creates a copy of the task with the same photos and the GCP file added. The workspace reports: *A new task was created with the same photos and the GCP file added. It has not been processed yet, and the original task and its results are unchanged.*
 
 If a draft has already been applied and the task has been submitted, the workspace says: *This draft was already applied to a task that has been submitted. Open it from the dashboard to follow its progress.*
 
 ## Gaussian splats
 
-A Gaussian splat is a 3D model made of many small shaded points, which you can view in the 3D view. WebODM can train one from the task's images on Lonestar6. Open **Splats** from the task's ⋯ menu. The dialog is titled **Gaussian Splats**, and it has two tabs: **Train** and **Versions**.
-
-<!-- VERIFY-R2: Confirm the splat dialog opens for every completed task on the final build. -->
+A Gaussian splat is a 3D model made of many small shaded points, which you can view in the 3D view. WebODM can train one from the task's images on Lonestar6. Open **Splats** from the task's ⋯ menu. The menu lists it for every completed task. The dialog is titled **Gaussian Splats**, and it has two tabs: **Train** and **Versions**.
 
 ### Train
 
@@ -169,4 +160,4 @@ If training on Lonestar6 is not enabled on the server, the Train tab says: *Trai
 
 A training run keeps going on Lonestar6 while you are signed out. If your Tapis session expires, the dialog says: *Your Tapis session has expired, so this run cannot be followed or imported until you sign in again.* Choose **Sign in again**. See [While it runs](while-it-runs.md#your-tacc-sign-in-expires).
 
-<!-- VERIFY-R2: The Release 2 plan (WS2.5) adds a cost line before Train: "node · ≤ N h · ~X SU on ALLOCATION", with a warning when the time estimate exceeds the limit. It is not in the current dialog. Check on the final build. -->
+<!-- VERIFY-R2 (other): The planned cost line before Train ("node · ≤ N h · ~X SU on ALLOCATION", WS2.5) is not built. SplatsDialog.jsx shows only the time estimate. The text above does not describe the cost line. Add it when it ships. -->

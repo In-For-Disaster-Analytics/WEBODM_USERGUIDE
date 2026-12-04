@@ -21,9 +21,9 @@ Before a run starts, the row can also show:
 - **Waiting to start processing...**
 - **Sending images to processing node**, while the images are sent.
 
-While a run is processing, the row shows its progress.
+While a run is processing, the row shows its progress. When the run reports a percentage, the row shows it as text and as a progress bar.
 
-<!-- VERIFY-R2: Release 2 (WS1.8) plans to show progress as a percentage in text, with an accessible progress bar and a live region, and to show "updated N min ago" when the status has not refreshed. None of these were found in the current TaskListItem.jsx. Check on the final build and update this section. -->
+The row also says when it last refreshed, for example **Updated 20 s ago**. If the last refresh is more than a minute old, or refreshes keep failing, it shows **Not updating. Last updated 3 min ago**, with the time since the last good refresh, instead.
 
 ## Queue waits
 
@@ -31,7 +31,7 @@ On Lonestar6, a job waits in a queue until the system has room for it. The wait 
 
 You can leave the page while the run waits, and check the task row later.
 
-<!-- VERIFY-R2: Release 2 (WS0.6) plans a task row that shows the Lonestar6 queue and the time the job was submitted, for example "Waiting in LS6 normal queue since 14:02". Not found in the current code. Check on the final build. -->
+<!-- VERIFY-R2 (lifecycle): The task-lifecycle plan (WS0.6) adds a row that shows the Lonestar6 queue and the submit time, for example "Waiting in LS6 normal queue since 14:02". Not in the current code. Add it when that ships. -->
 
 ## See the console
 
@@ -41,9 +41,9 @@ To read what the processing is doing, switch on the console. In the expanded tas
 
 Runs keep going after you sign out. You do not need to keep the page open. When you sign in again, the task shows its current state.
 
-<!-- VERIFY-R2: The session notice that says runs keep going after sign-out is planned for Release 2 (WS0.6). Confirm the final wording on the build. The behaviour itself was confirmed by the maintainer on 2026-12-04. -->
+<!-- VERIFY-R2 (lifecycle): The session notice that says runs keep going after sign-out is planned in the task-lifecycle plan (WS0.6). Not in the current code. The behaviour was confirmed by the maintainer on 2026-12-04. Confirm the wording when the notice ships. -->
 
-Release 2 also plans a notice when a run completes: the browser tab title changes, and a browser notification appears if you allowed notifications. The notice appears only while the page is open. <!-- VERIFY-R2: Completion notice (WS0.6) is not found in the current code. Confirm it exists on the final build before keeping this sentence. -->
+The task-lifecycle plan also adds a notice when a run completes: the browser tab title changes, and a browser notification appears if you allowed notifications. The notice appears only while the page is open. <!-- VERIFY-R2 (lifecycle): The completion notice (WS0.6) is not in the current code. Keep this sentence until it ships, then confirm it on the build. -->
 
 ## Your TACC sign-in expires
 
@@ -51,10 +51,12 @@ Your TACC sign-in has a limited life. When it expires, WebODM cannot act for you
 
 - **Your TACC sign-in has expired. Please log out and log in again.** This appears in the HPC access banner.
 - **Your Tapis session has expired, so this run cannot be followed or imported until you sign in again.** This appears for a splat training run. Choose **Sign in again** to continue.
+- **This task needs a Tapis login. Sign in again, then restart or resume the task.** This appears on a task when you start, restart or resume it without a usable TACC sign-in. The task keeps its status. It does not fail.
 
-Sign out and sign in again with TACC. If the run does not move on after you sign in again, contact the DSO team. See [Getting help](getting-help.md).
+Sign out and sign in again with TACC. Then restart or resume the task, if it needs it. If the run does not move on after you sign in again, contact the DSO team. See [Getting help](getting-help.md).
 
-<!-- VERIFY-R2: The approved task-lifecycle plan (2026-12-04) does not define a hold for ordinary tasks when the TACC sign-in expires. The Release 2 plan calls for holding a task in that case. Confirm the final behaviour for an ordinary task before describing it here. -->
+<!-- VERIFY-R2 (lifecycle): The task-lifecycle plan (2026-12-04) does not define a hold for an ordinary task that is already running when the TACC sign-in expires. The lifecycle plan calls for holding it in that case. Confirm the final behaviour for an ordinary task before describing it here. -->
+
 
 ## Cancel a run
 
@@ -65,9 +67,9 @@ You can cancel a queued or processing task from the task row, with **Cancel**. W
 
 Canceling loses the place in the queue. A processing run also loses the work done so far, so cancel only when you do not need the run.
 
-<!-- VERIFY-R2: On the current build, WebODM can show Canceled before the Lonestar6 job has stopped, because the cancel is not confirmed by Lonestar6. The Release 2 task-lifecycle release (flag WO_TASK_LIFECYCLE_V2, default off) shows "Cancel requested" until the job is confirmed stopped, and gives up after about 15 minutes with a message that asks for staff help. Check the final build. Until it is confirmed, keep this warning. -->
+<!-- VERIFY-R2 (lifecycle): The task-lifecycle release (flag WO_TASK_LIFECYCLE_V2, default off) will show "Cancel requested" until the job is confirmed stopped, and give up after about 15 minutes with a message that asks for staff help. Not built yet. Update this note when it ships. -->
 
-> **Note.** Until the task-lifecycle release is live, a task marked **Canceled** may still have a running Lonestar6 job. If you cancel a run and need to be sure the job has stopped, contact the DSO team with the task name and ID. See [Getting help](getting-help.md).
+> **Note.** A task shows **Canceled** only after the processing node confirms the cancel. If it has not, the row shows **Cancel not confirmed**, and WebODM sends the cancel again. Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked **Canceled** may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See [Getting help](getting-help.md).
 
 ## Stop a splat training run
 
