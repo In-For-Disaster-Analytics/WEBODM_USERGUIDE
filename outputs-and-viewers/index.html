@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://in-for-disaster-analytics.github.io/WEBODM_USERGUIDE/outputs-and-viewers/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Outputs and viewers - WebODM User Guide</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">WebODM User Guide</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Start here</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href=".." class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../getting-started/" class="dropdown-item">Getting started</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../set-up-a-run/" class="nav-link">Set up a run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../while-it-runs/" class="nav-link">While it runs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../when-a-run-fails/" class="nav-link">When a run fails</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../edit-and-rerun/" class="nav-link">Edit and re-run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Outputs and viewers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../share-and-publish/" class="nav-link">Share and publish</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../getting-help/" class="nav-link">Getting help</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../reference/glossary/" class="dropdown-item">Glossary</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../edit-and-rerun/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../share-and-publish/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/In-For-Disaster-Analytics/WEBODM_USERGUIDE/edit/master/docs/outputs-and-viewers.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#outputs-and-viewers" class="nav-link">Outputs and viewers</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#the-2d-map" class="nav-link">The 2D map</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#the-3d-view" class="nav-link">The 3D view</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#guided-gcps" class="nav-link">Guided GCPs</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#gaussian-splats" class="nav-link">Gaussian splats</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="outputs-and-viewers">Outputs and viewers</h1>
+<p>When a run completes, you can view the results in the 2D map and the 3D view, and download them. This page explains the viewers and the tools that work with them. It also covers Guided GCPs, which helps you place ground control points, and Gaussian splats, which you can train from a completed task.</p>
+<p>For which outputs to build, see <a href="../set-up-a-run/#choose-outputs">Set up a run</a>.</p>
+<h2 id="the-2d-map">The 2D map</h2>
+<p>Open a completed task's map from the task row, with the <strong>Map</strong> button.</p>
+<h3 id="layers">Layers</h3>
+<p>The layer panel lists the products you built. Each layer has a checkbox labelled <strong>Show %(name)s on the map</strong>. Tick it to show the layer. Choose the expand control next to a layer to see its options, labelled <strong>Show options for %(name)s</strong>.</p>
+<p>Layer options for an image layer can include:</p>
+<ul>
+<li><strong>Algorithm</strong>, for index layers such as plant health.</li>
+<li><strong>Bands</strong>, with <strong>Automatic</strong> or a band you pick. If WebODM cannot identify every band, it says so: <em>Not every band for %(name)s could be automatically identified. Your sensor might not have the proper bands for using this algorithm.</em></li>
+<li><strong>Color</strong>, for elevation layers.</li>
+<li><strong>Shading</strong>, with <strong>None</strong>, <strong>Normal</strong> or <strong>Extruded</strong>.</li>
+</ul>
+<p>The layers are named <strong>Orthophoto</strong>, <strong>Plant Health</strong> (<strong>Thermal</strong> on a thermal survey), <strong>Surface Model</strong> and <strong>Terrain Model</strong>. The buttons above the map use the short names <strong>Surface</strong> and <strong>Terrain</strong>.</p>
+<p>The map also has overlays for <strong>Media</strong> (the photos), <strong>Cameras</strong> (the camera positions) and <strong>Ground Control Points</strong>. Tick each one to show it.</p>
+<h3 id="measure">Measure</h3>
+<p>The <strong>Measure</strong> tool comes from the measure plugin. It can measure:</p>
+<ul>
+<li>A <strong>Linear measurement</strong>, for a path of points. The tool shows the <strong>Path distance</strong>.</li>
+<li><strong>Area</strong> and <strong>Perimeter</strong>, for a polygon.</li>
+<li><strong>Volume</strong>, for a polygon. It needs a surface model.</li>
+</ul>
+<p>To measure, choose <strong>Create a new measurement</strong>, then add points on the map. The help text is <em>Start creating a measurement by adding points to the map</em>. Choose <strong>Finish measurement</strong> when you are done.</p>
+<p>For volume, pick the base surface: <strong>Triangulate</strong>, <strong>Plane</strong>, <strong>Average</strong>, <strong>Highest</strong> or <strong>Lowest</strong>.</p>
+<p>If the task has no surface model, the volume measurement shows this message:</p>
+<blockquote>
+<p>No surface model available. From the Dashboard, select this task, press Edit, from the options make sure to check "dsm", then press Restart --&gt; From DEM.</p>
+</blockquote>
+<p>Choose <strong>Export to GeoJSON</strong> to download a measurement.</p>
+<h3 id="full-screen">Full screen</h3>
+<p>The map has a full-screen control. Use it to fill the screen with the map, and use the same control to leave full screen.</p>
+<h3 id="export-an-elevation-layer">Export an elevation layer</h3>
+<p>Each layer has an export option. For the surface model, terrain model and index layers, the export lists the data first, and the export button saves the first format in the list by default:</p>
+<ul>
+<li><strong>GeoTIFF (data values)</strong> saves the elevations (or index values) as numbers. It is the default. Use it for analysis in GIS software.</li>
+<li><strong>GeoTIFF (styled image)</strong> saves the coloured picture you see on the map. Use it for display.</li>
+</ul>
+<p>For the orthophoto layer, the export lists the usual formats.</p>
+<h2 id="the-3d-view">The 3D view</h2>
+<p>Open a completed task's 3D model from the task row, with the <strong>3D Model</strong> button. The 3D view shows the point cloud, and the textured model when the task made one.</p>
+<p>A task made with split-merge processing does not produce a textured model. In that case, the 3D view shows the point cloud, and it says: <em>This task has no textured model, so the point cloud is shown instead.</em></p>
+<p>When the task has no textured model, the 3D view shows a disabled <strong>Textured model: not produced</strong> option. Its tooltip says <em>This task did not produce a textured model, for example because it was processed in split-merge mode.</em></p>
+<p>If something fails to load, the 3D view shows a message instead of a blank page:</p>
+<ul>
+<li><em>The point cloud could not be loaded. Reload the page to try again. If it keeps failing, process the task again.</em></li>
+<li><em>The textured model could not be loaded. The point cloud is still available. Reload the page to try again.</em></li>
+</ul>
+<h2 id="guided-gcps">Guided GCPs</h2>
+<p>Ground control points (GCPs) are real-world positions that you mark in your photos. They help WebODM place the results accurately. Guided GCPs is a workspace for marking them and producing a GCP file.</p>
+<p>Open <strong>Guided GCPs</strong> from the task. The button appears on a new task that has images and has not been submitted, and on a completed task. You see it only if you can change the project. The workspace has its own page.</p>
+<h3 id="how-points-are-added">How points are added</h3>
+<p>You can add a point in three ways:</p>
+<ol>
+<li><strong>Import a survey CSV.</strong> WebODM shows a preview of the rows before you add them. Choose <strong>Add selected rows</strong>.</li>
+<li><strong>Type the coordinates</strong> of a point from a named source.</li>
+<li><strong>Pick a point on an external map.</strong> The point is approximate. The workspace says: <em>Approximate point added from %(basemap)s. Confirm its position and mark it in images.</em></li>
+</ol>
+<p>Each point has a role. Only independently surveyed points can be checkpoints. The help text says: <em>Only independently surveyed points can be checkpoints.</em></p>
+<p>Points from the external map are approximate. The workspace asks you to confirm the approximate-coordinate warning before you apply the file.</p>
+<h3 id="how-marks-are-placed">How marks are placed</h3>
+<p>A mark is the spot in a photo where the point appears.</p>
+<ul>
+<li>Mark a point by clicking it in a photo. The workspace says what each kind of mark means: <em>Your marks are spots you clicked. Accepted proposals are guesses you approved. Both go into the GCP file.</em></li>
+<li>For a task that has finished processing, the workspace uses the camera positions to predict where each point appears. The workspace says so: <em>This task has finished processing, so its camera positions are used to predict where each point appears in the photos.</em> Accept the proposals that sit on the right spot, and drag or remove the rest.</li>
+<li>For a task that has not been processed, the workspace suggests photos from their GPS position. Expect to mark more photos by hand.</li>
+<li>With only one mark, proposals are rough. The workspace advises marking the point in a second photo taken from a clearly different angle.</li>
+</ul>
+<h3 id="height">Height</h3>
+<p>When a point has no height, use the workspace's height lookup for that point. It looks up the ground height at that point, from the Texas Terrain lidar where it covers the point, or otherwise from this task's own surface model. The workspace says: <em>Looks up the ground height at this point: Texas Terrain lidar when it covers the point, otherwise this task's own surface model.</em></p>
+<p>If the ground varies a lot around the point, the workspace warns that the point may be on a roof edge or wall. Choose the height of the surface you clicked, or move the point onto a flat area.</p>
+<p>If some control points still have no height, the <strong>Save and process</strong> section lists them and offers <strong>Fill missing heights</strong>. Press it to look up a height for every control point that lacks one. The workspace then reports how many heights it filled. Checkpoints need a height you measured yourself, so type those in by hand. If you apply the file while points still have no height, WebODM asks you to confirm first.</p>
+<h3 id="save-export-and-apply">Save, export and apply</h3>
+<ol>
+<li>Press <strong>Save draft</strong>. It keeps your points and marks. The workspace says <em>Draft saved. You can export or apply it.</em></li>
+<li>Press <strong>Export GCP file</strong> to download <code>gcp_list.txt</code>. Nothing is changed in the task, and nothing starts processing.</li>
+<li>Press <strong>Apply to task</strong>. The confirmation asks <em>Apply this GCP file to a task? This does not start processing.</em> After it succeeds, the workspace says <em>GCP file applied. Nothing is processing yet: press Submit when you are ready.</em></li>
+<li>Tick the cost box, then press <strong>Submit processing task</strong>. The box says <em>I understand that submission starts a processing run and may incur compute cost.</em> The confirmation then asks <em>Submit this task for processing now?</em></li>
+</ol>
+<p>If the draft uses approximate coordinates from a map, a box asks you to confirm that they are not surveyed control before you apply.</p>
+<p>On a completed task, <strong>Apply to task</strong> does not change the original result. It creates a copy of the task with the same photos and the GCP file added. The workspace reports: <em>A new task was created with the same photos and the GCP file added. It has not been processed yet, and the original task and its results are unchanged.</em></p>
+<p>If a draft has already been applied and the task has been submitted, the workspace says: <em>This draft was already applied to a task that has been submitted. Open it from the dashboard to follow its progress.</em></p>
+<h2 id="gaussian-splats">Gaussian splats</h2>
+<p>A Gaussian splat is a 3D model made of many small shaded points, which you can view in the 3D view. WebODM can train one from the task's images on Lonestar6. Open <strong>Splats</strong> from the task's ⋯ menu. The menu lists it for every completed task. The dialog is titled <strong>Gaussian Splats</strong>, and it has two tabs: <strong>Train</strong> and <strong>Versions</strong>.</p>
+<h3 id="train">Train</h3>
+<p><strong>Train on LS6</strong> starts a training run. Before you start, you can choose:</p>
+<ul>
+<li>A <strong>Quality preset</strong>: <strong>Fast</strong>, <strong>Balanced</strong> (the default starting point), or <strong>Best</strong>. If you change any advanced value, the preset becomes <strong>Custom</strong>.</li>
+<li><strong>Show the new version in the 3D view when it is ready</strong>, checked by default. It appears only when the task already has a version in the 3D view. Clear it to keep that version shown; the new one is still kept, and you can show it later with <strong>Make active</strong>. Its tooltip says: <em>Unchecked, the version shown now stays in the 3D view. You can show the new one later from Versions with Make active.</em></li>
+<li><strong>Node size</strong>, which chooses the Lonestar6 node for training. The choices show their queue, cores and memory. Its help text says: <em>OpenSplat keeps every training image in memory, so many or large images need a node with more RAM. Larger nodes cost more allocation and can wait longer in the queue.</em></li>
+<li><strong>Advanced</strong> settings:</li>
+<li><strong>Iterations</strong>: how many training steps to run.</li>
+<li><strong>Maximum image size</strong>: the longest side of the training images, in pixels. <code>0</code> keeps the original size.</li>
+<li><strong>Color detail</strong>: <strong>Low (1)</strong>, <strong>Medium (2)</strong> or <strong>Full (3)</strong>. Use a lower setting for a smaller model.</li>
+<li><strong>Maximum splats</strong>: an upper bound on the number of splats. <code>0</code> removes the limit.</li>
+<li><strong>Densify until</strong>: the iteration after which no new splats are created. <code>0</code> uses the default.</li>
+<li><strong>Seed points</strong>: points sampled from the task's point cloud to start the model.</li>
+<li><strong>Validate on a held-out photo</strong>: withholds one photo from training and reports the error on it in the console. It is a check, not a setting that changes the model.</li>
+</ul>
+<p>The dialog shows an estimate, labelled <strong>Estimated training time: %(time)s (plus queue wait)</strong>. The hint says it is a rough estimate from previous runs on Lonestar6. Time spent waiting in the queue is not included.</p>
+<p>While a run is active, the Train tab shows its state. It can show a training log: choose <strong>Show training logs</strong>. <strong>Download logs</strong> saves the full output. The logs are separate from the photogrammetry logs.</p>
+<h3 id="versions">Versions</h3>
+<p>Each successful training run is kept as a version. The Versions tab lists them with the date, quality, image size and size on disk. For each version you can:</p>
+<ul>
+<li><strong>View in 3D</strong> opens it in the 3D view.</li>
+<li><strong>Make active</strong> makes it the version the 3D view shows by default. The active version shows a tick icon with the title <strong>Shown in the 3D view</strong>.</li>
+<li><strong>Pin</strong> keeps a version when older ones are removed automatically. You can pin only a few versions. The tooltip says: <em>At most %(count)s versions can be pinned.</em></li>
+<li><strong>Download the trained PLY</strong> downloads the trained point model, for runs that have one.</li>
+<li><strong>Delete this version</strong> removes it.</li>
+</ul>
+<p>The dialog says which versions the next run will remove, before you train. The text is <em>Keeps the version shown in the 3D view and the %(count)s newest other trained versions, plus pinned and uploaded ones. This run removes %(removes)s.</em> The count is set by the server, and the default is five. After a run, the version shown is the new one, unless you cleared <strong>Show the new version in the 3D view when it is ready</strong>; then the version shown now stays, and the new run is one of the five, so the text can name a different version.</p>
+<h3 id="upload-a-model">Upload a model</h3>
+<p><strong>Upload a model</strong> adds a splat model you trained elsewhere as a new version. It needs the task to have a point cloud: <em>Uploading a splats model requires a point cloud.</em> If you are not an editor of the task, you cannot upload.</p>
+<p>If training on Lonestar6 is not enabled on the server, the Train tab says: <em>Training on LS6 is not enabled on this server. You can still upload a model under Versions.</em></p>
+<h3 id="if-your-sign-in-expires-during-training">If your sign-in expires during training</h3>
+<p>A training run keeps going on Lonestar6 while you are signed out. If your Tapis session expires, the dialog says: <em>Your Tapis session has expired, so this run cannot be followed or imported until you sign in again.</em> Choose <strong>Sign in again</strong>. See <a href="../while-it-runs/#your-tacc-sign-in-expires">While it runs</a>.</p>
+<!-- VERIFY-R2 (other): The planned cost line before Train ("node · ≤ N h · ~X SU on ALLOCATION", WS2.5) is not built. SplatsDialog.jsx shows only the time estimate. The text above does not describe the cost line. Add it when it ships. --></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

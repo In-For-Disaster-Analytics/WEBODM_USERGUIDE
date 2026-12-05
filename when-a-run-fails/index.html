@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://in-for-disaster-analytics.github.io/WEBODM_USERGUIDE/when-a-run-fails/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>When a run fails - WebODM User Guide</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">WebODM User Guide</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Start here</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href=".." class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../getting-started/" class="dropdown-item">Getting started</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../set-up-a-run/" class="nav-link">Set up a run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../while-it-runs/" class="nav-link">While it runs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">When a run fails</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../edit-and-rerun/" class="nav-link">Edit and re-run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../outputs-and-viewers/" class="nav-link">Outputs and viewers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../share-and-publish/" class="nav-link">Share and publish</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../getting-help/" class="nav-link">Getting help</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../reference/glossary/" class="dropdown-item">Glossary</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../while-it-runs/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../edit-and-rerun/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/In-For-Disaster-Analytics/WEBODM_USERGUIDE/edit/master/docs/when-a-run-fails.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#when-a-run-fails" class="nav-link">When a run fails</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#read-the-advice" class="nav-link">Read the advice</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#find-the-likely-cause" class="nav-link">Find the likely cause</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#error-details-and-sending-them-to-support" class="nav-link">Error details and sending them to support</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#after-you-fix-the-problem" class="nav-link">After you fix the problem</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="when-a-run-fails">When a run fails</h1>
+<p>When a task fails, WebODM explains what happened and what to do next. You do not need to open the console to see the advice.</p>
+<h2 id="read-the-advice">Read the advice</h2>
+<ol>
+<li>In the dashboard, find the failed task. Its state is <strong>Failed</strong>.</li>
+<li>Choose the task to expand it.</li>
+<li>The task shows a warning block with the advice, followed by an <strong>Error details</strong> block.</li>
+</ol>
+<p>The advice has two lines:</p>
+<ul>
+<li>A <strong>summary</strong> of what went wrong.</li>
+<li>A <strong>next step</strong> to try.</li>
+</ul>
+<p>Some advice also links to a page with more information.</p>
+<h2 id="find-the-likely-cause">Find the likely cause</h2>
+<table>
+<thead>
+<tr>
+<th>If the advice says</th>
+<th>The likely cause</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The processing node ran out of memory.</td>
+<td>The run needed more memory than the node has.</td>
+<td><a href="#out-of-memory">Out of memory</a></td>
+</tr>
+<tr>
+<td>The job reached its run time limit before processing finished.</td>
+<td>The run needed more time than it was given.</td>
+<td><a href="#run-time-limit">Run time limit</a></td>
+</tr>
+<tr>
+<td>The job was refused because of a problem with the compute allocation.</td>
+<td>The allocation cannot be charged.</td>
+<td><a href="#allocation-problem">Allocation problem</a></td>
+</tr>
+<tr>
+<td>This task failed because your TACC account has no credential on the processing system yet.</td>
+<td>HPC access is not set up.</td>
+<td><a href="#no-hpc-access">No HPC access</a></td>
+</tr>
+<tr>
+<td>ODM could not match the images to each other.</td>
+<td>The images do not overlap enough, or are not sharp enough.</td>
+<td><a href="#images-did-not-match">Images did not match</a></td>
+</tr>
+<tr>
+<td>The processing computer's CPU is too old for ODM.</td>
+<td>The node does not support ODM.</td>
+<td><a href="#processing-computer-too-old">Processing computer too old</a></td>
+</tr>
+<tr>
+<td>The processing node is missing a program ODM needs.</td>
+<td>The node's installation is damaged.</td>
+<td><a href="#damaged-installation">Damaged installation</a></td>
+</tr>
+<tr>
+<td>Part of the processing failed ("Process exited with code 1").</td>
+<td>A processing step stopped. The cause varies.</td>
+<td><a href="#process-exited-with-code-1">Process exited with code 1</a></td>
+</tr>
+<tr>
+<td>Processing stopped with an error that WebODM does not recognise.</td>
+<td>The error is not one WebODM has advice for.</td>
+<td><a href="#unrecognised-error">Unrecognised error</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="out-of-memory">Out of memory</h3>
+<p>The advice says: <em>The processing node ran out of memory.</em></p>
+<ul>
+<li>Use fewer or smaller images, or lower the <strong>Quality</strong> of the point cloud.</li>
+<li>Choose a queue with more memory per node. The <strong>vm-small</strong> queue has 16 cores and 29 GB per node; the <strong>normal</strong> queue has 128 cores and 256 GB per node. If the task ran on <strong>vm-small</strong>, the advice says to edit the task, change the queue in the <strong>Compute</strong> step to <strong>normal</strong>, and restart. If it already ran on a 256 GB node (<strong>normal</strong> or <strong>development</strong>), the advice says so, and the way forward is a lower <strong>Quality</strong> or fewer or smaller images. See <a href="../set-up-a-run/#queues">Set up a run</a>.</li>
+</ul>
+<h3 id="run-time-limit">Run time limit</h3>
+<p>The advice says: <em>The job reached its run time limit before processing finished.</em></p>
+<ul>
+<li>Edit the task, ask for more run time in the <strong>Compute</strong> step, and restart it. The advice names the most the task's queue allows, for example 48 hours on <strong>normal</strong>.</li>
+<li>If the task ran on <strong>development</strong> (2 hours at most), the advice says to choose the <strong>normal</strong> queue instead.</li>
+<li>Or lower the point cloud quality, which shortens the run.</li>
+</ul>
+<p>If the console shows both a time-limit message and <strong>Killed</strong>, WebODM treats it as a time limit: the scheduler stops a job that runs out of time.</p>
+<p>A run that hits its limit is stopped by the scheduler, and you are charged for the time it used.</p>
+<h3 id="allocation-problem">Allocation problem</h3>
+<p>The advice says: <em>The job was refused because of a problem with the compute allocation (the account that pays for node time).</em></p>
+<ul>
+<li>Ask the owner of your allocation whether it is active and has hours left.</li>
+<li>Or contact the DSO team. See <a href="../getting-help/">Getting help</a>.</li>
+</ul>
+<p>The advice links to <strong>About TACC allocations</strong>.</p>
+<h3 id="no-hpc-access">No HPC access</h3>
+<p>The advice says: <em>This task failed because your TACC account has no credential on the processing system yet.</em></p>
+<ul>
+<li>Set up HPC access as shown in the banner under the advice. When it is done, the banner says <strong>HPC access is set up. You can now process imagery on Lonestar6.</strong> If you can restart the task, the banner also has a <strong>Restart</strong> button.</li>
+<li>If the banner says the status is unknown, read its message. See <a href="../getting-started/#2-set-up-hpc-access">Getting started</a>.</li>
+</ul>
+<h3 id="images-did-not-match">Images did not match</h3>
+<p>The advice says: <em>ODM could not match the images to each other.</em></p>
+<ul>
+<li>Check that you have enough images, that they overlap, and that they are sharp.</li>
+<li>Raise the minimum features option (<code>min-num-features</code>) by 25% in <strong>Advanced options</strong> in the <strong>Options</strong> step, and restart. The advice says that raising it by 25% can help. The survey question <strong>Features per photo</strong> in the same step offers a higher choice, <strong>More (20,000)</strong>, that you can also try.</li>
+</ul>
+<p>The advice links to <strong>Capturing good images</strong>.</p>
+<h3 id="processing-computer-too-old">Processing computer too old</h3>
+<p>The advice says: <em>The processing computer's CPU is too old for ODM.</em></p>
+<p>ODM needs a 64-bit CPU with SSSE3 or newer. Contact the DSO team and ask them to process the task on a different node.</p>
+<h3 id="damaged-installation">Damaged installation</h3>
+<p>The advice says: <em>The processing node is missing a program ODM needs.</em></p>
+<p>This points to a damaged installation on the node. Contact the DSO team and send the error details.</p>
+<h3 id="process-exited-with-code-1">Process exited with code 1</h3>
+<p>The advice says: <em>Part of the processing failed ("Process exited with code 1").</em></p>
+<ul>
+<li>Open <strong>Task Output</strong> to see which step stopped. Choose <strong>On</strong> under <strong>Task Output:</strong>.</li>
+<li>Sometimes the images are the cause. Sometimes a change to the task options fixes it.</li>
+<li>If the advice shows a link to the ODM task options reference, use it to check the options. The link goes to https://docs.opendronemap.org/arguments/.</li>
+</ul>
+<h3 id="unrecognised-error">Unrecognised error</h3>
+<p>The advice says: <em>Processing stopped with an error that WebODM does not recognise.</em></p>
+<p>Open <strong>Task Output</strong> and read the last lines. If it is still not clear what went wrong, copy the error details and send them to the DSO team.</p>
+<h2 id="error-details-and-sending-them-to-support">Error details and sending them to support</h2>
+<p>The <strong>Error details</strong> block shows the error text WebODM recorded for the task. Above it are two buttons:</p>
+<ul>
+<li><strong>Copy</strong> copies the task name, task ID, processing UUID, the summary, the next step, and the error text. The button changes to <strong>Copied</strong> when it works.</li>
+<li><strong>Email support (dso@tacc.utexas.edu)</strong> opens an email to the DSO team, with the same text filled in (shortened if it is long; <strong>Copy</strong> keeps all of it). The subject is <strong>WebODM task <ID> failed</strong>.</li>
+</ul>
+<p>If there is no error text, the block says <strong>No error text was recorded for this task.</strong></p>
+<p>The advice also links to this page, with <strong>More about failed tasks</strong>.</p>
+<h2 id="after-you-fix-the-problem">After you fix the problem</h2>
+<p>Edit the task or restart it. See <a href="../edit-and-rerun/">Edit and re-run</a>.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

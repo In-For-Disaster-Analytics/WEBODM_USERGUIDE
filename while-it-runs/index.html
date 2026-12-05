@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://in-for-disaster-analytics.github.io/WEBODM_USERGUIDE/while-it-runs/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>While it runs - WebODM User Guide</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">WebODM User Guide</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Start here</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href=".." class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../getting-started/" class="dropdown-item">Getting started</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../set-up-a-run/" class="nav-link">Set up a run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">While it runs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../when-a-run-fails/" class="nav-link">When a run fails</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../edit-and-rerun/" class="nav-link">Edit and re-run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../outputs-and-viewers/" class="nav-link">Outputs and viewers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../share-and-publish/" class="nav-link">Share and publish</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../getting-help/" class="nav-link">Getting help</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../reference/glossary/" class="dropdown-item">Glossary</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../set-up-a-run/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../when-a-run-fails/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/In-For-Disaster-Analytics/WEBODM_USERGUIDE/edit/master/docs/while-it-runs.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#while-it-runs" class="nav-link">While it runs</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#task-states" class="nav-link">Task states</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#queue-waits" class="nav-link">Queue waits</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#see-the-console" class="nav-link">See the console</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#leave-the-page-and-come-back" class="nav-link">Leave the page and come back</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#your-tacc-sign-in-expires" class="nav-link">Your TACC sign-in expires</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#cancel-a-run" class="nav-link">Cancel a run</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#stop-a-splat-training-run" class="nav-link">Stop a splat training run</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="while-it-runs">While it runs</h1>
+<p>After you start a run, WebODM sends the job to Lonestar6, where it waits in a queue and then processes your images. This page explains what each state means, why a run can wait for a long time, and what happens when you leave the page.</p>
+<h2 id="task-states">Task states</h2>
+<p>The task row shows one state at a time.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Queued</strong></td>
+<td>WebODM has accepted the task and it is waiting to run. On Lonestar6, the job may be waiting in the queue.</td>
+</tr>
+<tr>
+<td><strong>Processing</strong></td>
+<td>The job is running.</td>
+</tr>
+<tr>
+<td><strong>Completed</strong></td>
+<td>The run finished. The outputs you chose are ready to view.</td>
+</tr>
+<tr>
+<td><strong>Failed</strong></td>
+<td>The run stopped with an error. See <a href="../when-a-run-fails/">When a run fails</a>.</td>
+</tr>
+<tr>
+<td><strong>Canceled</strong></td>
+<td>The run was canceled. See the note on cancelling below.</td>
+</tr>
+</tbody>
+</table>
+<p>Before a run starts, the row can also show:</p>
+<ul>
+<li><strong>Set a processing node</strong>, when no node is chosen yet.</li>
+<li><strong>Waiting for a node...</strong>, when no node has taken the task yet.</li>
+<li><strong>Waiting to start processing...</strong></li>
+<li><strong>Sending images to processing node</strong>, while the images are sent.</li>
+</ul>
+<p>While a run is processing, the row shows its progress. When the run reports a percentage, the row shows it as text and as a progress bar.</p>
+<p>The row also says when it last refreshed, for example <strong>Updated 20 s ago</strong>. If the last refresh is more than a minute old, or refreshes keep failing, it shows <strong>Not updating. Last updated 3 min ago</strong>, with the time since the last good refresh, instead.</p>
+<h2 id="queue-waits">Queue waits</h2>
+<p>On Lonestar6, a job waits in a queue until the system has room for it. The wait can be long, sometimes hours. The wait depends on the queue and on how busy the system is. The <strong>development</strong> queue has short waits and a two-hour limit, so it suits a first try. See the queue table in <a href="../set-up-a-run/#queues">Set up a run</a>.</p>
+<p>You can leave the page while the run waits, and check the task row later.</p>
+<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on, the task row shows the Lonestar6 state ("Lonestar6: waiting in the queue", "Lonestar6: running", "Lonestar6: saving the results"), and the expanded task shows "Queue: <queue>", "Submitted: <time>" and, to users who can edit the project, "Lonestar6 job <id>". If WebODM cannot read the state, it shows "Last known: <state> at <time>." Add this when the flag is turned on. -->
+
+<h2 id="see-the-console">See the console</h2>
+<p>To read what the processing is doing, switch on the console. In the expanded task, <strong>Task Output:</strong> has two buttons, <strong>On</strong> and <strong>Off</strong>. With <strong>On</strong>, the task shows the processing output. The console is the same output you see in <a href="../when-a-run-fails/">When a run fails</a>.</p>
+<h2 id="leave-the-page-and-come-back">Leave the page and come back</h2>
+<p>Runs keep going after you sign out. You do not need to keep the page open. When you sign in again, the task shows its current state. Before your session ends, WebODM warns you: <strong>Your Tapis session will expire in N minute(s). You will be logged out when it expires. Runs already on Lonestar6 keep running after you sign out. Sign in again to restart or resume a run.</strong></p>
+<p>If the page is open in a tab you are not looking at when a task finishes, fails or is canceled, the tab title starts with ● and names the task, for example <strong>● Survey 2 finished</strong>. If you have already allowed notifications for this site in your browser, a notification also appears. WebODM does not ask for that permission itself. The title goes back to normal when you return to the tab.</p>
+<h2 id="your-tacc-sign-in-expires">Your TACC sign-in expires</h2>
+<p>Your TACC sign-in has a limited life. When it expires, WebODM cannot act for you on Lonestar6. You may see these messages:</p>
+<ul>
+<li><strong>Your TACC sign-in has expired. Please log out and log in again.</strong> This appears in the HPC access banner.</li>
+<li><strong>Your Tapis session has expired, so this run cannot be followed or imported until you sign in again.</strong> This appears for a splat training run. Choose <strong>Sign in again</strong> to continue.</li>
+<li><strong>This task needs a Tapis login. Sign in again, then restart or resume the task.</strong> This appears on a task when you start, restart or resume it without a usable TACC sign-in. The task keeps its status. It does not fail.</li>
+</ul>
+<p>Sign out and sign in again with TACC. Then restart or resume the task, if it needs it. If the run does not move on after you sign in again, contact the DSO team. See <a href="../getting-help/">Getting help</a>.</p>
+<p>A task that is already running keeps running on Lonestar6 when your sign-in expires. If the processing service will not report on the task meanwhile, the task keeps its status and shows <strong>Request not accepted</strong>: <em>The processing node did not accept a request for this task. The task status is unchanged.</em> WebODM asks again later.</p>
+<h2 id="cancel-a-run">Cancel a run</h2>
+<p>You can cancel a queued or processing task from the task row, with <strong>Cancel</strong>. WebODM asks you to confirm, and the message depends on the state:</p>
+<ul>
+<li>A task that runs on Lonestar6: <strong>Cancel this task? This asks Lonestar6 to stop the job. Its place in the queue is lost once it stops.</strong></li>
+<li>A task that has not been sent yet: <strong>Cancel this task? It will not be sent for processing.</strong></li>
+</ul>
+<p>Canceling loses the place in the queue. A processing run also loses the work done so far, so cancel only when you do not need the run.</p>
+<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on: if Lonestar6 has not confirmed the stop after 15 minutes, the row says "Could not confirm that the job stopped." and the DSO team can mark the task canceled after checking the job ("Canceled by staff. Check job <id> in Tapis."); a cancel refused for the sign-in says "Sign in to finish cancel". Add this when the flag is turned on. -->
+
+<blockquote>
+<p><strong>Note.</strong> A task shows <strong>Canceled</strong> only after the processing node confirms the cancel. Until then the row shows <strong>Cancel requested</strong>, and the expanded task says <em>Cancel requested. Lonestar6 has not confirmed that the job stopped. The cancel is sent again until it does.</em> Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked <strong>Canceled</strong> may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See <a href="../getting-help/">Getting help</a>.</p>
+</blockquote>
+<h2 id="stop-a-splat-training-run">Stop a splat training run</h2>
+<p>A splat training run has its own <strong>Stop training…</strong> button in the Splats dialog. The button asks you to confirm: <strong>Stop this training run? It was submitted %(time)s ago. Stopping ends the Lonestar6 job, and this run will not produce a model.</strong> Choose <strong>Stop training</strong> to stop it, or <strong>Keep training</strong> to continue.</p>
+<p>A training run shows these states while it runs: <strong>Preparing splats</strong>, <strong>Submitting splats to LS6</strong>, <strong>Splats queued on LS6</strong>, <strong>Training splats</strong>, <strong>Finalizing splats</strong>, <strong>Converting splats</strong>. The dialog shows <strong>Training %(done)s / %(total)s</strong> while the model trains.</p>
+<p>See <a href="../outputs-and-viewers/#gaussian-splats">Outputs and viewers</a> for the splat settings.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

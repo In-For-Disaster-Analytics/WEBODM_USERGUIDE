@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://in-for-disaster-analytics.github.io/WEBODM_USERGUIDE/set-up-a-run/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Set up a run - WebODM User Guide</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">WebODM User Guide</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Start here</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href=".." class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../getting-started/" class="dropdown-item">Getting started</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Set up a run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../while-it-runs/" class="nav-link">While it runs</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../when-a-run-fails/" class="nav-link">When a run fails</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../edit-and-rerun/" class="nav-link">Edit and re-run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../outputs-and-viewers/" class="nav-link">Outputs and viewers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../share-and-publish/" class="nav-link">Share and publish</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../getting-help/" class="nav-link">Getting help</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../reference/glossary/" class="dropdown-item">Glossary</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../getting-started/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../while-it-runs/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/In-For-Disaster-Analytics/WEBODM_USERGUIDE/edit/master/docs/set-up-a-run.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#set-up-a-run" class="nav-link">Set up a run</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-create-the-task-and-check-the-images" class="nav-link">1. Create the task and check the images</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-work-through-the-wizard" class="nav-link">2. Work through the wizard</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="set-up-a-run">Set up a run</h1>
+<p>A run is one processing job for one task. This page covers the steps for a Lonestar6 run: the wizard, the outputs and quality you choose, and the compute plan that decides the queue, nodes, run time and cost.</p>
+<p>Before you start, make sure <a href="../getting-started/#2-set-up-hpc-access">HPC access is set up</a>.</p>
+<p>For creating a project, uploading images and other general steps, see the upstream WebODM guide at https://docs.webodm.org.</p>
+<h2 id="1-create-the-task-and-check-the-images">1. Create the task and check the images</h2>
+<p>Create a task in a project and upload your images. Then open the wizard to choose the settings for the run.</p>
+<p>A task that is ready to start shows <strong>Start Processing</strong> in its row. Choosing it asks <strong>Have all images been uploaded?</strong> first. Only choose it when every image is in.</p>
+<h2 id="2-work-through-the-wizard">2. Work through the wizard</h2>
+<p>The wizard has up to four steps. Use <strong>Next</strong> and <strong>Back</strong> to move between them.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>Which products WebODM builds</td>
+</tr>
+<tr>
+<td><strong>Options</strong></td>
+<td>Survey questions, and any advanced options</td>
+</tr>
+<tr>
+<td><strong>Compute</strong></td>
+<td>Queue, nodes, run time and allocation. Shown only when the processing node is a Lonestar6 node</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>A plain-language summary. Then <strong>Start Processing</strong></td>
+</tr>
+</tbody>
+</table>
+<p>When you change a saved task, the last step is <strong>Review &amp; save</strong> instead of Start. See <a href="../edit-and-rerun/">Edit and re-run</a>.</p>
+<h3 id="choose-outputs">Choose outputs</h3>
+<p>The <strong>Outputs</strong> step asks <strong>Which outputs do you want?</strong> Tick each product you need. Each one has a short description:</p>
+<ul>
+<li><strong>Orthophoto (map)</strong>: a georeferenced 2D map of the whole survey.</li>
+<li><strong>Surface model (DSM)</strong>: heights of everything the camera saw, including trees and buildings.</li>
+<li><strong>Terrain model (DTM)</strong>: heights of the bare ground. Ground points are classified first, which adds time.</li>
+<li><strong>Point cloud</strong>: the dense 3D points everything else is built from. Its quality is the main driver of run time.</li>
+<li><strong>3D textured model</strong>: a textured mesh.</li>
+<li><strong>PDF report</strong>: a quality report for the survey.</li>
+<li><strong>Web map tiles</strong> and <strong>3D tiles</strong>: only when the processing node offers them.</li>
+</ul>
+<p>Some outputs need others. If you tick one that needs another, the wizard ticks the other too and says <strong>Also ticked %(outputs)s, which %(output)s needs.</strong> If you untick an output that another output needs, the wizard stops and says <strong>%(output)s is needed by %(dependents)s. Untick those first.</strong></p>
+<p>To start from a saved set of choices, choose <strong>Start from a preset…</strong>, then pick a preset from the <strong>Choose a preset…</strong> list.</p>
+<p><strong>Fast mode.</strong> If you untick <strong>Point cloud</strong>, the map is built from a coarser surface, about 8x coarser. The wizard then shows <strong>Fast mode: on</strong>, with the text <em>Lower quality, for a quick look only.</em> Use Fast mode to check a survey quickly, not for final results.</p>
+<h3 id="answer-the-survey-questions">Answer the survey questions</h3>
+<p>The <strong>Options</strong> step asks about the survey. The questions and their defaults are:</p>
+<ul>
+<li><strong>What camera took the photos?</strong> Lens type: <strong>Detect from the images</strong> (recommended), <strong>Fisheye</strong>, or <strong>360° camera</strong>.</li>
+<li><strong>How hard should ODM work to align the photos?</strong> Feature quality (<strong>Medium</strong>, <strong>High</strong> (recommended), <strong>Ultra</strong>) and features per photo (<strong>Standard (10,000)</strong>, recommended, or <strong>More (20,000)</strong>). Try the higher setting when areas fail to align. It takes longer.</li>
+<li><strong>What should happen at the edges of the survey?</strong> <strong>Trim 3 m</strong> (recommended) or <strong>Keep everything</strong>. Whether to limit the area to where the photos were taken (<strong>Yes</strong> is recommended).</li>
+<li><strong>How will you use the files?</strong> <strong>Cloud-optimised GeoTIFF</strong> (recommended) or <strong>Plain GeoTIFF</strong>.</li>
+</ul>
+<p>For the imagery question, <strong>Are these multispectral or thermal images?</strong> choose <strong>No</strong>, or one of the two calibration options.</p>
+<p>Choose <strong>Advanced options</strong> only if you know the ODM option you want. The step says: <em>Every other ODM option, for experienced users.</em></p>
+<h3 id="choose-quality-and-run-time">Choose quality and run time</h3>
+<p>The <strong>Quality</strong> setting for the point cloud changes how long the run takes:</p>
+<table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>What the wizard says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lowest</td>
+<td>Quickest and roughest.</td>
+</tr>
+<tr>
+<td>Low</td>
+<td><strong>Recommended</strong> for a first run.</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>ODM's own default.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Slow. On vm-small it may run out of time.</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>Slowest. Needs a full compute node, so small jobs move off vm-small.</td>
+</tr>
+</tbody>
+</table>
+<!-- VERIFY-R2 (other): RUNTIME_FACTORS in ComputeRecommender.js are all 1.0, so the run-time numbers are not yet measured (calibration #38). The wording matches ComputePlanText.js. The longer-run-time suggestion for quality above Low is in the code. Confirm on the final build, and update this section when #38 is complete. -->
+
+<p>The wizard warns that higher quality takes longer. It says: <em>ODM's guide says each step up can take about 4 times as long in the dense point cloud stage, which is one part of the run. The run time recommendation does not include this yet, so plan on a longer run time.</em></p>
+<p>For quality above Low, the wizard suggests a longer run time as a safer first try. The suggestion is capped at the longest run the queue allows. If the suggestion already uses the queue's limit, the wizard says that the quality may need more time than the queue allows.</p>
+<p>Plan for two or three runs to find settings that work for a dataset. The wizard says: <em>Start with the recommendation; if a run is killed for time, edit the task, raise the run time or lower the quality, and restart.</em></p>
+<h3 id="read-the-compute-plan">Read the compute plan</h3>
+<p>The <strong>Compute</strong> step shows the plan WebODM recommends for your settings, and lets you change it.</p>
+<ul>
+<li><strong>Allocation</strong>: the TACC project that will be charged for this run. The help text says <em>The TACC project that will be charged for this run.</em> If none is selected yet, the list shows <strong>Choose an allocation…</strong>.</li>
+<li><strong>Queue</strong>: the Lonestar6 queue the job runs in.</li>
+<li><strong>Nodes</strong>: how many nodes the job uses.</li>
+<li><strong>Max run time (hours)</strong>: the longest the job may run. The field shows the time in minutes as well.</li>
+</ul>
+<p>The plan line reads like this: <strong>normal queue, 1 node(s), 2 h (up to ~X SU on BCS26030)</strong>. The SU figure is an estimate of the most the run can cost:</p>
+<blockquote>
+<p>SU estimate = nodes × max run time (hours) × SU per node-hour, rounded up to 0.1</p>
+</blockquote>
+<p>The help text under the run time says: <em>Runs that exceed the maximum run time are killed by the scheduler; charges are for wall time actually used.</em> So a run that finishes early costs less than the estimate.</p>
+<p>Use the buttons to change the plan:</p>
+<ul>
+<li><strong>Adjust</strong> opens the queue, node and run-time fields.</li>
+<li><strong>Use recommended</strong> and <strong>Reset to recommended</strong> return to the recommended plan.</li>
+<li><strong>Use previous</strong> appears when you edit a task. It restores the queue, nodes and run time from the last run.</li>
+</ul>
+<p>If the processing node offers no allocation for your account, the step says <strong>No active TACC allocation is available for your account on this processing node.</strong> Contact the allocation owner, or see <a href="../getting-started/#3-know-your-allocation">Getting started</a>.</p>
+<p>If WebODM cannot load your allocations, the step says <strong>Could not load your TACC allocations.</strong> Choose <strong>Retry</strong>.</p>
+<h4 id="queues">Queues</h4>
+<p>The queue choices depend on the processing node. The values below come from the WebODM queue catalog. They are the limits WebODM checks your plan against.</p>
+<!-- VERIFY-R2 (other): Checked on 2026-12-04 against the TACC Lonestar6 User Guide, "Production Queues" (Table 5, page last updated 16 Nov 2026). The guide confirms the max run time, max nodes and SU per node-hour for each queue above, and 128 cores for normal and development. It does not state memory per node, so the 256 GB (normal) and 29 GB (vm-small) figures, from HpcQueueCatalog.js and used in the out-of-memory advice, are unconfirmed. Confirm them, and the queues the deployed processing node offers, before publishing. -->
+
+<table>
+<thead>
+<tr>
+<th>Queue</th>
+<th>Max run time</th>
+<th>Max nodes</th>
+<th>SU per node-hour</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vm-small</td>
+<td>48 h</td>
+<td>1</td>
+<td>0.143</td>
+<td>Shared node, 16 cores. For small jobs.</td>
+</tr>
+<tr>
+<td>development</td>
+<td>2 h</td>
+<td>8</td>
+<td>1</td>
+<td>Short queue waits. A good first try.</td>
+</tr>
+<tr>
+<td>normal</td>
+<td>48 h</td>
+<td>64</td>
+<td>1</td>
+<td>Longer jobs.</td>
+</tr>
+<tr>
+<td>gpu-a100-small</td>
+<td>48 h</td>
+<td>1</td>
+<td>1.5</td>
+<td>GPU queue.</td>
+</tr>
+<tr>
+<td>gpu-a100-dev</td>
+<td>2 h</td>
+<td>2</td>
+<td>3</td>
+<td>GPU queue, short runs.</td>
+</tr>
+<tr>
+<td>gpu-a100</td>
+<td>48 h</td>
+<td>8</td>
+<td>3</td>
+<td>GPU queue.</td>
+</tr>
+<tr>
+<td>gpu-h100</td>
+<td>48 h</td>
+<td>1</td>
+<td>6</td>
+<td>GPU queue.</td>
+</tr>
+</tbody>
+</table>
+<p>WebODM lowers your plan if it exceeds a limit, and tells you. For example:</p>
+<ul>
+<li><strong>The %(queue)s queue allows at most %(maxTime)s per job; the run time was reduced from %(requestedTime)s.</strong></li>
+<li><strong>At most %(maxNodes)s node(s) can be used on %(queue)s with this processing node; reduced from %(requested)s.</strong></li>
+</ul>
+<p>Ultra quality on vm-small moves the job to development, or to normal when the node does not offer development. The wizard says so.</p>
+<p>When a GPU queue is available on the node, the wizard says: <em>A GPU queue (%(queues)s) is available on this node. Feature extraction can be faster there, at 1.5–6× the SU rate.</em></p>
+<p>The recommendation is sized by the processing node for your number of images. If you select more images than the node is set up for, the wizard warns that the run may be rejected or time out.</p>
+<h3 id="review-and-start">Review and start</h3>
+<p>The <strong>Review</strong> step lists your settings in plain language: outputs, imagery, the compute plan with its allocation, and the processing node. Settings that the processing node does not offer are listed under <strong>Not offered by this node</strong>, and they are not sent.</p>
+<p>You can also choose <strong>Save as preset</strong> to keep the settings for later. Then choose <strong>Start Processing</strong>.</p>
+<p>WebODM chooses the processing node for you, in this order:</p>
+<ol>
+<li>When you edit a task, the node the task already uses, if that node is still available.</li>
+<li>The registered default processing node. New tasks start there.</li>
+<li>For a new task, the node you used last in this browser.</li>
+<li>A Tapis-backed node, which is one that offers a TACC allocation.</li>
+<li>The node with the shortest queue. If two nodes have the same queue, the one with the lower node ID is used.</li>
+</ol>
+<p>The choice is never random.</p>
+<p>After you start, the task row shows the state. See <a href="../while-it-runs/">While it runs</a>.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
