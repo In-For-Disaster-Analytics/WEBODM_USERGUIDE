@@ -149,7 +149,7 @@ Each successful training run is kept as a version. The Versions tab lists them w
 - **Download the trained PLY** downloads the trained point model, for runs that have one.
 - **Delete this version** removes it.
 
-The dialog says which versions the next run will remove, before you train. The text is *Keeps the %(count)s newest trained versions, plus pinned and uploaded ones. This run removes %(removes)s.* The count is set by the server, and the default is five. If you clear **Show the new version in the 3D view when it is ready**, the version shown now is also kept, and the new run takes one of the five places, so the text can name a different version.
+The dialog says which versions the next run will remove, before you train. The text is *Keeps the version shown in the 3D view and the %(count)s newest other trained versions, plus pinned and uploaded ones. This run removes %(removes)s.* The count is set by the server, and the default is five. After a run, the version shown is the new one, unless you cleared **Show the new version in the 3D view when it is ready**; then the version shown now stays, and the new run is one of the five, so the text can name a different version.
 
 ### Upload a model
 
