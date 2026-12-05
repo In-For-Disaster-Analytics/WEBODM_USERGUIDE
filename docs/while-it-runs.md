@@ -31,7 +31,7 @@ On Lonestar6, a job waits in a queue until the system has room for it. The wait 
 
 You can leave the page while the run waits, and check the task row later.
 
-<!-- VERIFY-R2 (lifecycle): The task-lifecycle plan (WS0.6) adds a row that shows the Lonestar6 queue and the submit time, for example "Waiting in LS6 normal queue since 14:02". Not in the current code. Add it when that ships. -->
+<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on, the task row shows the Lonestar6 state ("Lonestar6: waiting in the queue", "Lonestar6: running", "Lonestar6: saving the results"), and the expanded task shows "Queue: <queue>", "Submitted: <time>" and, to users who can edit the project, "Lonestar6 job <id>". If WebODM cannot read the state, it shows "Last known: <state> at <time>." Add this when the flag is turned on. -->
 
 ## See the console
 
@@ -39,11 +39,9 @@ To read what the processing is doing, switch on the console. In the expanded tas
 
 ## Leave the page and come back
 
-Runs keep going after you sign out. You do not need to keep the page open. When you sign in again, the task shows its current state.
+Runs keep going after you sign out. You do not need to keep the page open. When you sign in again, the task shows its current state. Before your session ends, WebODM warns you: **Your Tapis session will expire in N minute(s). You will be logged out when it expires. Runs already on Lonestar6 keep running after you sign out. Sign in again to restart or resume a run.**
 
-<!-- VERIFY-R2 (lifecycle): The session notice that says runs keep going after sign-out is planned in the task-lifecycle plan (WS0.6). Not in the current code. The behaviour was confirmed by the maintainer on 2026-12-04. Confirm the wording when the notice ships. -->
-
-The task-lifecycle plan also adds a notice when a run completes: the browser tab title changes, and a browser notification appears if you allowed notifications. The notice appears only while the page is open. <!-- VERIFY-R2 (lifecycle): The completion notice (WS0.6) is not in the current code. Keep this sentence until it ships, then confirm it on the build. -->
+If the page is open in a tab you are not looking at when a task finishes, fails or is canceled, the tab title starts with ● and names the task, for example **● Survey 2 finished**. If you have already allowed notifications for this site in your browser, a notification also appears. WebODM does not ask for that permission itself. The title goes back to normal when you return to the tab.
 
 ## Your TACC sign-in expires
 
@@ -55,21 +53,21 @@ Your TACC sign-in has a limited life. When it expires, WebODM cannot act for you
 
 Sign out and sign in again with TACC. Then restart or resume the task, if it needs it. If the run does not move on after you sign in again, contact the DSO team. See [Getting help](getting-help.md).
 
-<!-- VERIFY-R2 (lifecycle): The task-lifecycle plan (2026-12-04) does not define a hold for an ordinary task that is already running when the TACC sign-in expires. The lifecycle plan calls for holding it in that case. Confirm the final behaviour for an ordinary task before describing it here. -->
+A task that is already running keeps running on Lonestar6 when your sign-in expires. If the processing service will not report on the task meanwhile, the task keeps its status and shows **Request not accepted**: *The processing node did not accept a request for this task. The task status is unchanged.* WebODM asks again later.
 
 
 ## Cancel a run
 
 You can cancel a queued or processing task from the task row, with **Cancel**. WebODM asks you to confirm, and the message depends on the state:
 
-- Queued: **Cancel this task? This stops the Lonestar6 job; its place in the queue is lost.**
-- Processing: **Cancel this task? This stops the Lonestar6 job; the work done so far and its place in the queue are lost.**
+- A task that runs on Lonestar6: **Cancel this task? This asks Lonestar6 to stop the job. Its place in the queue is lost once it stops.**
+- A task that has not been sent yet: **Cancel this task? It will not be sent for processing.**
 
 Canceling loses the place in the queue. A processing run also loses the work done so far, so cancel only when you do not need the run.
 
-<!-- VERIFY-R2 (lifecycle): The task-lifecycle release (flag WO_TASK_LIFECYCLE_V2, default off) will show "Cancel requested" until the job is confirmed stopped, and give up after about 15 minutes with a message that asks for staff help. Not built yet. Update this note when it ships. -->
+<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on: if Lonestar6 has not confirmed the stop after 15 minutes, the row says "Could not confirm that the job stopped." and the DSO team can mark the task canceled after checking the job ("Canceled by staff. Check job <id> in Tapis."); a cancel refused for the sign-in says "Sign in to finish cancel". Add this when the flag is turned on. -->
 
-> **Note.** A task shows **Canceled** only after the processing node confirms the cancel. If it has not, the row shows **Cancel not confirmed**, and WebODM sends the cancel again. Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked **Canceled** may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See [Getting help](getting-help.md).
+> **Note.** A task shows **Canceled** only after the processing node confirms the cancel. Until then the row shows **Cancel requested**, and the expanded task says *Cancel requested. Lonestar6 has not confirmed that the job stopped. The cancel is sent again until it does.* Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked **Canceled** may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See [Getting help](getting-help.md).
 
 ## Stop a splat training run
 

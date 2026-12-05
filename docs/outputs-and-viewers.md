@@ -124,6 +124,7 @@ A Gaussian splat is a 3D model made of many small shaded points, which you can v
 **Train on LS6** starts a training run. Before you start, you can choose:
 
 - A **Quality preset**: **Fast**, **Balanced** (the default starting point), or **Best**. If you change any advanced value, the preset becomes **Custom**.
+- **Show the new version in the 3D view when it is ready**, checked by default. It appears only when the task already has a version in the 3D view. Clear it to keep that version shown; the new one is still kept, and you can show it later with **Make active**. Its tooltip says: *Unchecked, the version shown now stays in the 3D view. You can show the new one later from Versions with Make active.*
 - **Node size**, which chooses the Lonestar6 node for training. The choices show their queue, cores and memory. Its help text says: *OpenSplat keeps every training image in memory, so many or large images need a node with more RAM. Larger nodes cost more allocation and can wait longer in the queue.*
 - **Advanced** settings:
   - **Iterations**: how many training steps to run.
@@ -148,7 +149,7 @@ Each successful training run is kept as a version. The Versions tab lists them w
 - **Download the trained PLY** downloads the trained point model, for runs that have one.
 - **Delete this version** removes it.
 
-The dialog says which versions the next run will remove, before you train. The text is *Keeps the %(count)s newest trained versions, plus pinned and uploaded ones. This run removes %(removes)s.* The count is set by the server, and the default is five.
+The dialog says which versions the next run will remove, before you train. The text is *Keeps the %(count)s newest trained versions, plus pinned and uploaded ones. This run removes %(removes)s.* The count is set by the server, and the default is five. If you clear **Show the new version in the 3D view when it is ready**, the version shown now is also kept, and the new run takes one of the five places, so the text can name a different version.
 
 ### Upload a model
 

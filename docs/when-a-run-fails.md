@@ -59,10 +59,8 @@ The advice links to **About TACC allocations**.
 
 The advice says: *This task failed because your TACC account has no credential on the processing system yet.*
 
-- Set up HPC access as shown in the banner under the advice. Then restart the task.
+- Set up HPC access as shown in the banner under the advice. When it is done, the banner says **HPC access is set up. You can now process imagery on Lonestar6.** If you can restart the task, the banner also has a **Restart** button.
 - If the banner says the status is unknown, read its message. See [Getting started](getting-started.md#2-set-up-hpc-access).
-
-<!-- VERIFY-R2 (lifecycle): The task-lifecycle plan (WS0.5, recover-6) says the credential panel will say when the backend reports the credentials are fine, and will offer Restart after HPC access is set up. Neither is in the current banner. Update this section when that ships. -->
 
 ### Images did not match
 
