@@ -230,11 +230,9 @@
 <li><strong>From %(stage)s</strong> items, for each stage the task can restart from. Use one to re-run from that stage only.</li>
 <li><strong>Resume Processing</strong>, for a failed or canceled task. It restarts from the last stage the task can restart from.</li>
 </ul>
-<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). With the flag off, "Resume Processing" restarts without a resume check, as described above. When the flag is turned on in production, add: "When you open the Restart menu, WebODM asks Lonestar6 whether the task can resume. If it cannot, Resume Processing is greyed out and says why: Not available: <reason>. If the sign-in the task runs under has expired, Resume Processing stays available and says Sign in again to resume: your Tapis session has expired. (or, for a task someone else started: To resume, the user who started this task needs to sign in again: their Tapis session has expired.)" -->
-
+<p>When you open the <strong>Restart</strong> menu, WebODM asks Lonestar6 whether the task can resume. If it cannot, <strong>Resume Processing</strong> is greyed out and says why: <strong>Not available:</strong> followed by the reason. If the sign-in the task runs under has expired, <strong>Resume Processing</strong> stays available and says <strong>Sign in again to resume: your Tapis session has expired.</strong> For a task someone else started, it says <strong>To resume, the user who started this task needs to sign in again: their Tapis session has expired.</strong></p>
 <p>If a restart is refused, the task shows <strong>Cannot restart task from %(stage)s.</strong> or <strong>Cannot restart task.</strong></p>
-<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on, a restart from a stage that Lonestar6 refuses keeps the task and its options and shows "Lonestar6 will not resume from <stage>: <reason>. Restart from the beginning to rerun everything." Add that sentence here when the flag is turned on. -->
-
+<p>If Lonestar6 will not resume from the stage you chose, the task keeps its options and shows <strong>Lonestar6 will not resume from <stage>: <reason>. Restart from the beginning to rerun everything.</strong></p>
 <h2 id="compact-a-task">Compact a task</h2>
 <p><strong>Compact</strong> is in the task's ⋯ menu. It frees disk space by deleting the original images that were used for processing. Maps and models stay in place.</p>
 <p>The confirmation says: <em>Compacting will free disk space by permanently deleting the original images used for processing. It will no longer be possible to restart the task.</em></p>
