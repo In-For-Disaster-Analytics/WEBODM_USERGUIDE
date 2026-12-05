@@ -34,15 +34,17 @@ Some advice also links to a page with more information.
 The advice says: *The processing node ran out of memory.*
 
 - Use fewer or smaller images, or lower the **Quality** of the point cloud.
-- Choose a queue with more memory per node. The **vm-small** queue has 16 cores and far less memory than the **normal** queue, which has 128 cores and 256 GB per node. Edit the task, change the queue in the **Compute** step to **normal**, and restart. If the task already ran on **normal**, lower the **Quality** or use fewer or smaller images. See [Set up a run](set-up-a-run.md#queues).
+- Choose a queue with more memory per node. The **vm-small** queue has 16 cores and 29 GB per node; the **normal** queue has 128 cores and 256 GB per node. If the task ran on **vm-small**, the advice says to edit the task, change the queue in the **Compute** step to **normal**, and restart. If it already ran on a 256 GB node (**normal** or **development**), the advice says so, and the way forward is a lower **Quality** or fewer or smaller images. See [Set up a run](set-up-a-run.md#queues).
 
 ### Run time limit
 
 The advice says: *The job reached its run time limit before processing finished.*
 
-- Edit the task, ask for more run time in the **Compute** step, and restart it.
-- Or choose the **normal** queue, which allows longer jobs, and restart.
+- Edit the task, ask for more run time in the **Compute** step, and restart it. The advice names the most the task's queue allows, for example 48 hours on **normal**.
+- If the task ran on **development** (2 hours at most), the advice says to choose the **normal** queue instead.
 - Or lower the point cloud quality, which shortens the run.
+
+If the console shows both a time-limit message and **Killed**, WebODM treats it as a time limit: the scheduler stops a job that runs out of time.
 
 A run that hits its limit is stopped by the scheduler, and you are charged for the time it used.
 
@@ -102,7 +104,7 @@ Open **Task Output** and read the last lines. If it is still not clear what went
 The **Error details** block shows the error text WebODM recorded for the task. Above it are two buttons:
 
 - **Copy** copies the task name, task ID, processing UUID, the summary, the next step, and the error text. The button changes to **Copied** when it works.
-- **Email support (dso@tacc.utexas.edu)** opens an email to the DSO team, with the same text filled in. The subject is **WebODM task <ID> failed**.
+- **Email support (dso@tacc.utexas.edu)** opens an email to the DSO team, with the same text filled in (shortened if it is long; **Copy** keeps all of it). The subject is **WebODM task <ID> failed**.
 
 If there is no error text, the block says **No error text was recorded for this task.**
 

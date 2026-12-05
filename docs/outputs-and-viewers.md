@@ -60,7 +60,7 @@ Open a completed task's 3D model from the task row, with the **3D Model** button
 
 A task made with split-merge processing does not produce a textured model. In that case, the 3D view shows the point cloud, and it says: *This task has no textured model, so the point cloud is shown instead.*
 
-When the task has no textured model, the 3D view shows a disabled **Textured model: not produced** option. Its tooltip says *This task did not produce a textured model. Tasks processed in split-merge mode don't produce one.*
+When the task has no textured model, the 3D view shows a disabled **Textured model: not produced** option. Its tooltip says *This task did not produce a textured model, for example because it was processed in split-merge mode.*
 
 If something fails to load, the 3D view shows a message instead of a blank page:
 
