@@ -108,7 +108,7 @@ The **Error details** block shows the error text WebODM recorded for the task. A
 
 If there is no error text, the block says **No error text was recorded for this task.**
 
-<!-- VERIFY-R2 (publish): The "More about failed tasks" link is not shown, because USER_GUIDE_FAILURES_URL in app/static/app/js/classes/FailureAdvice.js is empty. Once the guide is published, set it to this guide's failure page, then remove this marker and check the link. -->
+The advice also links to this page, with **More about failed tasks**.
 
 ## After you fix the problem
 

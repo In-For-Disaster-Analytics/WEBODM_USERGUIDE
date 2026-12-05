@@ -20,9 +20,7 @@ For a problem with your TACC account or allocation, the team may ask you to cont
 
 ## Help in the application
 
-The **Help** entry in the left menu opens the support section of the About page for now.
-
-<!-- VERIFY-R2 (publish): USER_GUIDE_URL in app/fork_nav.py is still empty, so Help opens the About page's help section. When the guide is published, set USER_GUIDE_URL to its address, then update this section. -->
+The **Help** entry in the left menu opens this guide. The **HPC access** page links to it too.
 
 ## Documentation
 

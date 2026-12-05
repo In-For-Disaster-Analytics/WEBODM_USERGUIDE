@@ -6,13 +6,14 @@ Generic WebODM features (projects, image upload, general processing options) are
 
 ## Status
 
-Draft. The pages describe the current code on the `ux/release-2` branch of the WebODM fork. Items that depend on Release 2 work still being built carry an HTML comment in this form:
+Published with WebODM Release 2 (December 2026). The pages describe what that release does. Behaviour that is built but not yet switched on, or planned, is noted in an HTML comment, labelled by what it waits for:
 
 ```
-<!-- VERIFY-R2: <what to check against the final build> -->
+<!-- VERIFY-R2 (lifecycle flag): text to add when WO_TASK_LIFECYCLE_V2 is turned on -->
+<!-- VERIFY-R2 (other): a planned feature or a number still to be measured -->
 ```
 
-Resolve every `VERIFY-R2` marker before publishing. Search for them with `grep -rn "VERIFY-R2" docs/`.
+When the awaited change ships, move the text into the page and remove the comment. Search for them with `grep -rn "VERIFY-R2" docs/`.
 
 ## Local preview
 
