@@ -63,11 +63,11 @@ Use the **Restart** menu to see more choices:
 - **From %(stage)s** items, for each stage the task can restart from. Use one to re-run from that stage only.
 - **Resume Processing**, for a failed or canceled task. It restarts from the last stage the task can restart from.
 
-<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). With the flag off, "Resume Processing" restarts without a resume check, as described above. When the flag is turned on in production, add: "When you open the Restart menu, WebODM asks Lonestar6 whether the task can resume. If it cannot, Resume Processing is greyed out and says why: Not available: <reason>. If the sign-in the task runs under has expired, Resume Processing stays available and says Sign in again to resume: your Tapis session has expired. (or, for a task someone else started: To resume, the user who started this task needs to sign in again: their Tapis session has expired.)" -->
+When you open the **Restart** menu, WebODM asks Lonestar6 whether the task can resume. If it cannot, **Resume Processing** is greyed out and says why: **Not available:** followed by the reason. If the sign-in the task runs under has expired, **Resume Processing** stays available and says **Sign in again to resume: your Tapis session has expired.** For a task someone else started, it says **To resume, the user who started this task needs to sign in again: their Tapis session has expired.**
 
 If a restart is refused, the task shows **Cannot restart task from %(stage)s.** or **Cannot restart task.**
 
-<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on, a restart from a stage that Lonestar6 refuses keeps the task and its options and shows "Lonestar6 will not resume from <stage>: <reason>. Restart from the beginning to rerun everything." Add that sentence here when the flag is turned on. -->
+If Lonestar6 will not resume from the stage you chose, the task keeps its options and shows **Lonestar6 will not resume from <stage>: <reason>. Restart from the beginning to rerun everything.**
 
 ## Compact a task
 

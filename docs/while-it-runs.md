@@ -31,7 +31,7 @@ On Lonestar6, a job waits in a queue until the system has room for it. The wait 
 
 You can leave the page while the run waits, and check the task row later.
 
-<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on, the task row shows the Lonestar6 state ("Lonestar6: waiting in the queue", "Lonestar6: running", "Lonestar6: saving the results"), and the expanded task shows "Queue: <queue>", "Submitted: <time>" and, to users who can edit the project, "Lonestar6 job <id>". If WebODM cannot read the state, it shows "Last known: <state> at <time>." Add this when the flag is turned on. -->
+The task row shows where the job is on Lonestar6, for example **Lonestar6: waiting in the queue**, **Lonestar6: running** or **Lonestar6: saving the results**. The expanded task also shows **Queue:** and **Submitted:** with the queue and the time the job was sent. If you can edit the project, it also shows **Lonestar6 job** and the job ID. If WebODM cannot read the state, it shows the last one it read: **Last known:** followed by the state and the time it was read.
 
 ## See the console
 
@@ -65,7 +65,7 @@ You can cancel a queued or processing task from the task row, with **Cancel**. W
 
 Canceling loses the place in the queue. A processing run also loses the work done so far, so cancel only when you do not need the run.
 
-<!-- VERIFY-R2 (lifecycle flag): Built in Release 2 behind WO_TASK_LIFECYCLE_V2 (default off). When the flag is on: if Lonestar6 has not confirmed the stop after 15 minutes, the row says "Could not confirm that the job stopped." and the DSO team can mark the task canceled after checking the job ("Canceled by staff. Check job <id> in Tapis."); a cancel refused for the sign-in says "Sign in to finish cancel". Add this when the flag is turned on. -->
+While Lonestar6 has not yet confirmed that the job stopped, the row says **Cancel requested**. If Lonestar6 has not confirmed the stop after 15 minutes, the row says **Could not confirm that the job stopped.** The DSO team can then check the job and mark the task canceled; it then shows **Canceled by staff. Check job <id> in Tapis.** If the cancel needs your sign-in, the row says **Sign in to finish cancel**: sign in to Tapis again to finish the cancel. The cancel stays requested meanwhile.
 
 > **Note.** A task shows **Canceled** only after the processing node confirms the cancel. Until then the row shows **Cancel requested**, and the expanded task says *Cancel requested. Lonestar6 has not confirmed that the job stopped. The cancel is sent again until it does.* Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked **Canceled** may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See [Getting help](getting-help.md).
 

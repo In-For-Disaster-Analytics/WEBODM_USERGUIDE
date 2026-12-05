@@ -6,10 +6,9 @@ Generic WebODM features (projects, image upload, general processing options) are
 
 ## Status
 
-Published with WebODM Release 2 (December 2026). The pages describe what that release does. Behaviour that is built but not yet switched on, or planned, is noted in an HTML comment, labelled by what it waits for:
+Published with WebODM Release 2 (December 2026). The pages describe what that release does, including the task lifecycle (Lonestar6 job state, confirmed cancel, resume check), which is on in production since 2026-12-05. Behaviour that is planned, or a number still to be measured, is noted in an HTML comment:
 
 ```
-<!-- VERIFY-R2 (lifecycle flag): text to add when WO_TASK_LIFECYCLE_V2 is turned on -->
 <!-- VERIFY-R2 (other): a planned feature or a number still to be measured -->
 ```
 
