@@ -55,6 +55,12 @@ Sign out and sign in again with TACC. Then restart or resume the task, if it nee
 
 A task that is already running keeps running on Lonestar6 when your sign-in expires. If the processing service will not report on the task meanwhile, the task keeps its status and shows **Request not accepted**: *The processing node did not accept a request for this task. The task status is unchanged.* WebODM asks again later.
 
+### A task that stopped reporting
+
+If the processing service has not reported on a queued or processing Lonestar6 task for 10 minutes, the row says **Not reporting since <time>**. The expanded task says *Lonestar6 has not reported on this task since <time>. The job may have ended, for example at its time limit. WebODM keeps checking. If this does not change, write to <support address>.* Only the task's owner and people who can edit the project see this.
+
+The task keeps its status meanwhile: WebODM does not fail a task only because the service did not answer. When the service finds that the job's worker has stopped answering for about an hour, it fails the task with *Tapis job <id> stopped answering for N minutes, so its worker was removed. The job most likely reached its time limit. Check the job in Tapis.* If a long run keeps reaching its time limit, see [Run time limit](when-a-run-fails.md#run-time-limit).
+
 
 ## Cancel a run
 
@@ -66,6 +72,8 @@ You can cancel a queued or processing task from the task row, with **Cancel**. W
 Canceling loses the place in the queue. A processing run also loses the work done so far, so cancel only when you do not need the run.
 
 While Lonestar6 has not yet confirmed that the job stopped, the row says **Cancel requested**. If Lonestar6 has not confirmed the stop after 15 minutes, the row says **Could not confirm that the job stopped.** The DSO team can then check the job and mark the task canceled; it then shows **Canceled by staff. Check job <id> in Tapis.** If the cancel needs your sign-in, the row says **Sign in to finish cancel**: sign in to Tapis again to finish the cancel. The cancel stays requested meanwhile.
+
+If the job had already stopped with an error before the cancel reached it, the task is marked **Canceled** with *Canceled (the job had already stopped with an error): <error>*. The job's last output is still in the console.
 
 > **Note.** A task shows **Canceled** only after the processing node confirms the cancel. Until then the row shows **Cancel requested**, and the expanded task says *Cancel requested. Lonestar6 has not confirmed that the job stopped. The cancel is sent again until it does.* Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked **Canceled** may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See [Getting help](getting-help.md).
 
