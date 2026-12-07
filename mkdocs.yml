@@ -2,19 +2,60 @@ site_name: WebODM User Guide
 site_description: How to process drone imagery with the TACC/DSO WebODM deployment on Lonestar6.
 site_url: https://in-for-disaster-analytics.github.io/WEBODM_USERGUIDE/
 repo_url: https://github.com/In-For-Disaster-Analytics/WEBODM_USERGUIDE
+repo_name: WEBODM_USERGUIDE
 theme:
-  name: mkdocs
+  name: material
+  font:
+    text: Roboto
+    code: Roboto Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+extra_css:
+  - assets/stylesheets/extra.css
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
 strict: true
 nav:
-  - Start here:
+  - Home:
       - Overview: index.md
       - Getting started: getting-started.md
-  - Set up a run: set-up-a-run.md
-  - While it runs: while-it-runs.md
-  - When a run fails: when-a-run-fails.md
-  - Edit and re-run: edit-and-rerun.md
-  - Outputs and viewers: outputs-and-viewers.md
-  - Share and publish: share-and-publish.md
-  - Getting help: getting-help.md
-  - Reference:
+  - Processing:
+      - Set up a run: set-up-a-run.md
+      - While it runs: while-it-runs.md
+      - When a run fails: when-a-run-fails.md
+      - Edit and re-run: edit-and-rerun.md
+  - Results:
+      - Outputs and viewers: outputs-and-viewers.md
+      - Share and publish: share-and-publish.md
+  - Help:
+      - Getting help: getting-help.md
       - Glossary: reference/glossary.md

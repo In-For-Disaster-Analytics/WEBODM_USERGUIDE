@@ -27,6 +27,8 @@ mkdocs serve
 
 Open the address that MkDocs prints. Changes reload automatically.
 
+The site uses Material for MkDocs with TACC's colours, the same as the Upstream documentation. The colours are in `docs/assets/stylesheets/extra.css`. `requirements.txt` pins MkDocs 1.6.1 and Material 9.7.7: MkDocs 2.0 will not run Material, so do not upgrade MkDocs past 1.x.
+
 ## Build and check
 
 ```sh
