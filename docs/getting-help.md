@@ -16,7 +16,7 @@ The team can help faster if your email includes:
 
 For a failed run, **Email support** opens an email with this text already filled in.
 
-For a problem with your TACC account or allocation, the team may ask you to contact the allocation owner. See [Getting started](getting-started.md#3-know-your-allocation).
+If you don't have a Lonestar6 allocation, write to the same address about collaborating. See [Getting started](getting-started.md#3-know-your-allocation).
 
 ## Help in the application
 

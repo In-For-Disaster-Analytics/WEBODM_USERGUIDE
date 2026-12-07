@@ -52,8 +52,7 @@ A run that hits its limit is stopped by the scheduler, and you are charged for t
 
 The advice says: *The job was refused because of a problem with the compute allocation (the account that pays for node time).*
 
-- Ask the owner of your allocation whether it is active and has hours left.
-- Or contact the DSO team. See [Getting help](getting-help.md).
+- Contact dso@tacc.utexas.edu. The DSO team can check whether the allocation is active and has hours left, or talk with you about collaborating if you need one. See [Getting help](getting-help.md).
 
 The advice links to **About TACC allocations**.
 
