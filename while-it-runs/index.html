@@ -214,6 +214,9 @@
 </ul>
 <p>Sign out and sign in again with TACC. Then restart or resume the task, if it needs it. If the run does not move on after you sign in again, contact the DSO team. See <a href="../getting-help/">Getting help</a>.</p>
 <p>A task that is already running keeps running on Lonestar6 when your sign-in expires. If the processing service will not report on the task meanwhile, the task keeps its status and shows <strong>Request not accepted</strong>: <em>The processing node did not accept a request for this task. The task status is unchanged.</em> WebODM asks again later.</p>
+<h3 id="a-task-that-stopped-reporting">A task that stopped reporting</h3>
+<p>If the processing service has not reported on a queued or processing Lonestar6 task for 10 minutes, the row says <strong>Not reporting since <time></strong>. The expanded task says <em>Lonestar6 has not reported on this task since <time>. The job may have ended, for example at its time limit. WebODM keeps checking. If this does not change, write to <support address>.</em> Only the task's owner and people who can edit the project see this.</p>
+<p>The task keeps its status meanwhile: WebODM does not fail a task only because the service did not answer. When the service finds that the job's worker has stopped answering for about an hour, it fails the task with <em>Tapis job <id> stopped answering for N minutes, so its worker was removed. The job most likely reached its time limit. Check the job in Tapis.</em> If a long run keeps reaching its time limit, see <a href="../when-a-run-fails/#run-time-limit">Run time limit</a>.</p>
 <h2 id="cancel-a-run">Cancel a run</h2>
 <p>You can cancel a queued or processing task from the task row, with <strong>Cancel</strong>. WebODM asks you to confirm, and the message depends on the state:</p>
 <ul>
@@ -222,6 +225,7 @@
 </ul>
 <p>Canceling loses the place in the queue. A processing run also loses the work done so far, so cancel only when you do not need the run.</p>
 <p>While Lonestar6 has not yet confirmed that the job stopped, the row says <strong>Cancel requested</strong>. If Lonestar6 has not confirmed the stop after 15 minutes, the row says <strong>Could not confirm that the job stopped.</strong> The DSO team can then check the job and mark the task canceled; it then shows <strong>Canceled by staff. Check job <id> in Tapis.</strong> If the cancel needs your sign-in, the row says <strong>Sign in to finish cancel</strong>: sign in to Tapis again to finish the cancel. The cancel stays requested meanwhile.</p>
+<p>If the job had already stopped with an error before the cancel reached it, the task is marked <strong>Canceled</strong> with <em>Canceled (the job had already stopped with an error): <error></em>. The job's last output is still in the console.</p>
 <blockquote>
 <p><strong>Note.</strong> A task shows <strong>Canceled</strong> only after the processing node confirms the cancel. Until then the row shows <strong>Cancel requested</strong>, and the expanded task says <em>Cancel requested. Lonestar6 has not confirmed that the job stopped. The cancel is sent again until it does.</em> Today the processing node can confirm a cancel before a Lonestar6 job that has not started on a worker has stopped. So a task marked <strong>Canceled</strong> may still have a running Lonestar6 job. If you need to be sure the job has stopped, contact the DSO team with the task name and ID. See <a href="../getting-help/">Getting help</a>.</p>
 </blockquote>
