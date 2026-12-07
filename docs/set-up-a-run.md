@@ -97,7 +97,7 @@ Use the buttons to change the plan:
 - **Use recommended** and **Reset to recommended** return to the recommended plan.
 - **Use previous** appears when you edit a task. It restores the queue, nodes and run time from the last run.
 
-If the processing node offers no allocation for your account, the step says **No active TACC allocation is available for your account on this processing node.** Contact the allocation owner, or see [Getting started](getting-started.md#3-know-your-allocation).
+If the processing node offers no allocation for your account, the step says **No active TACC allocation is available for your account on this processing node.** If you don't have an allocation, contact dso@tacc.utexas.edu about collaborating. See [Getting started](getting-started.md#3-know-your-allocation).
 
 If WebODM cannot load your allocations, the step says **Could not load your TACC allocations.** Choose **Retry**.
 

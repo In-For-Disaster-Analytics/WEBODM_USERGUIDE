@@ -13,7 +13,7 @@ If you manage the server or merge upstream releases, this guide is not for you.
 ## What you need
 
 - A TACC account.
-- An active Lonestar6 allocation. A run is charged to an allocation, measured in service units (SUs). The default allocation is BCS26030 (Open Drone Map Suite). If you are not on it, ask the allocation owner to add you. See [Getting started](getting-started.md).
+- An active Lonestar6 allocation. A run is charged to an allocation, measured in service units (SUs). If you don't have one, contact dso@tacc.utexas.edu about collaborating. See [Getting started](getting-started.md).
 
 ## What is in this guide
 

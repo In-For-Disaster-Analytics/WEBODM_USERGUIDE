@@ -5,8 +5,10 @@ Before your first run, sign in with TACC and set up HPC access. WebODM cannot st
 ## 1. Sign in with TACC
 
 1. Open https://webodm.tacc.utexas.edu.
-2. On the sign-in page, choose **Login with Tapis**.
+2. On the sign-in page, choose **Sign in with TACC**.
 3. Sign in with your TACC account.
+
+If you don't have a TACC account, request one at https://accounts.tacc.utexas.edu/register. The sign-in page links there too.
 
 After you sign in, you land on the dashboard.
 
@@ -35,7 +37,7 @@ Each Lonestar6 run is charged to an allocation.
 
 - The default allocation is **BCS26030 (Open Drone Map Suite)**.
 - If your account does not hold BCS26030, WebODM uses your first active allocation.
-- You can only use an allocation you are added to. To be added, contact the allocation owner. The banner says: **Contact the allocation owner to be added.**
+- You can only use an allocation your account is on. If you don't have one, contact dso@tacc.utexas.edu about collaborating. The banner says: **You need an active Lonestar6 allocation before WebODM can set up HPC access for your account. If you don't have one, contact dso@tacc.utexas.edu about collaborating.**
 
 The allocation you choose is shown in the **Compute** step of the wizard. See [Set up a run](set-up-a-run.md).
 
